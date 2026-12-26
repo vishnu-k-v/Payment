@@ -169,16 +169,15 @@ function syncPresetActiveState() {
 }
 
 function buildQueryString() {
-  const upiParams = new URLSearchParams();
-  upiParams.set("pa", getPayeeId());
-  upiParams.set("pn", getPayeeName());
+  const parts = [
+    `pa=${encodeURIComponent(getPayeeId())}`,
+    `pn=${encodeURIComponent(getPayeeName())}`
+  ];
   if (hasValidAmount()) {
-    upiParams.set("am", Number(el.amountInput.value).toFixed(2));
+    parts.push(`am=${encodeURIComponent(Number(el.amountInput.value).toFixed(2))}`);
   }
-  upiParams.set("cu", CONFIG.cu);
-  const name = getEffectiveName();
-  if (name) upiParams.set("tn", `Payment by ${name}`);
-  return upiParams.toString();
+  parts.push(`cu=${encodeURIComponent(CONFIG.cu)}`);
+  return parts.join("&");
 }
 
 function updateQrImage() {
