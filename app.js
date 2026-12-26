@@ -167,7 +167,7 @@ function logPayment(status) {
   fetch(CONFIG.logEndpoint, {
     method: "POST",
     mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(payload)
   }).catch(() => {
     // Logging must never block the donor's thank-you flow
