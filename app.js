@@ -125,6 +125,7 @@ const el = {
   bankCopyBtns: document.querySelectorAll(".bank-copy"),
   sharePageBtn: document.getElementById("sharePageBtn"),
   recentCard: document.getElementById("recentCard"),
+  recentToggleBtn: document.getElementById("recentToggleBtn"),
   recentList: document.getElementById("recentList"),
   confirmBackdrop: document.getElementById("confirmBackdrop"),
   confirmText: document.getElementById("confirmText"),
@@ -384,6 +385,14 @@ function init() {
     el.copyBtn.classList.add("copied");
     setTimeout(() => el.copyBtn.classList.remove("copied"), 1800);
   });
+
+  if (el.recentToggleBtn) {
+    el.recentToggleBtn.addEventListener("click", () => {
+      const expanded = el.recentToggleBtn.getAttribute("aria-expanded") === "true";
+      el.recentToggleBtn.setAttribute("aria-expanded", String(!expanded));
+      el.recentList.hidden = expanded;
+    });
+  }
 
   el.openQrSheetBtn.addEventListener("click", () => openSheet(el.qrSheet));
   el.openBankSheetBtn.addEventListener("click", () => openSheet(el.bankSheet));

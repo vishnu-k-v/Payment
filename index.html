@@ -278,14 +278,22 @@
         <span data-i18n="shareBtn">Share on WhatsApp</span>
       </a>
 
-      <!-- Recent Contributions (auto-shows when doGet() is deployed) -->
+      <!-- Recent Contributions (collapsed by default, auto-shows when doGet() is deployed) -->
       <article id="recentCard" class="card" hidden>
-        <div class="apps-head">
-          <h2 data-i18n="recentTitle">Recent Contributions</h2>
-          <span data-i18n="recentPrivacy">Names hidden</span>
-        </div>
-        <ul id="recentList" class="recent-list"></ul>
+        <button id="recentToggleBtn" type="button" class="recent-toggle" aria-expanded="false">
+          <span class="recent-toggle-left">
+            <span data-i18n="recentTitle">Recent Contributions</span>
+            <span class="recent-privacy" data-i18n="recentPrivacy">Names hidden</span>
+          </span>
+          <svg class="recent-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <ul id="recentList" class="recent-list" hidden></ul>
       </article>
+
+      <p class="version-tag">v1.1</p>
     </main>
 
     <!-- Sticky Bottom Pill CTA -->
