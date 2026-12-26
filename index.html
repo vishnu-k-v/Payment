@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate Now</title>
+  <meta property="og:title" content="Donate Now" />
+  <meta property="og:description" content="Tap to pay securely using any UPI app (Google Pay, PhonePe, Paytm, BHIM)." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Donate Now" />
+  <meta name="twitter:description" content="Tap to pay securely using any UPI app (Google Pay, PhonePe, Paytm, BHIM)." />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .amount-input-wrap {
+      position: relative;
+    }
+
+    .amount-input-wrap span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .amount-input-wrap input {
+      padding-left: 28px;
+      font-weight: 700;
+    }
+
+    .preset-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .preset-btn.active {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .app-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .app-btn:hover {
+      background: #f9fafb;
+      border-color: #cbd5e1;
+    }
+
+    .upi-id-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .upi-id-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn.copied {
+      color: var(--success);
+    }
+
+    .qr-section {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qr-section p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .qr-section img {
+      width: 168px;
+      height: 168px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 6px;
+      background: #fff;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="badge">Secure UPI Payment</div>
+      <h1>Pay via UPI</h1>
+      <p class="subtitle">Enter your name and amount, then tap to pay</p>
+    </div>
+
+    <div class="form-group">
+      <label for="payerName">Your Name</label>
+      <input id="payerName" type="text" placeholder="Enter your name" />
+    </div>
+
+    <div class="form-group">
+      <label for="amountInput">Amount (₹)</label>
+      <div class="amount-input-wrap">
+        <span>₹</span>
+        <input id="amountInput" type="number" min="1" step="0.01" value="1000" placeholder="Enter amount" />
+      </div>
+      <div class="preset-amounts">
+        <button type="button" class="preset-btn active" data-amount="1000">₹1,000</button>
+        <button type="button" class="preset-btn" data-amount="2000">₹2,000</button>
+        <button type="button" class="preset-btn" data-amount="5000">₹5,000</button>
+        <button type="button" class="preset-btn" data-amount="10000">₹10,000</button>
+      </div>
+    </div>
+
+    <!-- Generic UPI link: opens app chooser on Android or default UPI app on iOS -->
+    <a id="genericUpiBtn" class="btn-primary" href="#">
+      Pay with Any UPI App
+    </a>
+
+    <div class="divider">or choose a specific app</div>
+
+    <div class="apps-grid">
+      <a id="gpayBtn" class="app-btn" href="#">Google Pay</a>
+      <a id="phonepeBtn" class="app-btn" href="#">PhonePe</a>
+      <a id="paytmBtn" class="app-btn" href="#">Paytm</a>
+      <a id="bhimBtn" class="app-btn" href="#">BHIM</a>
+    </div>
+
+    <div class="upi-id-row">
+      <span class="upi-id-text" id="upiIdText">9947138555@cnrb</span>
+      <button id="copyBtn" class="copy-btn" type="button">Copy UPI ID</button>
+    </div>
+
+    <div class="qr-section">
+      <p>On desktop? Scan with any UPI app</p>
+      <img id="qrImage" alt="UPI Payment QR Code" />
+    </div>
+
+    <p class="hint">
+      On Android, the main button lets you pick any installed UPI app.
+      On iPhone, tap your preferred app button above.
+    </p>
+  </main>
+
+  <script>
+    const CONFIG = {
+      pa: "9947138555@cnrb", // Your UPI ID
+      pn: "UPI Payment",     // Payee display name shown in UPI app
+      cu: "INR"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const payerNameInput = document.getElementById("payerName");
+    const amountInput = document.getElementById("amountInput");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+
+    function syncPresetActiveState() {
+      const current = String(Number(amountInput.value));
+      presetButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.amount === current);
+      });
+    }
+
+    if (params.get("name")) payerNameInput.value = params.get("name");
+    amountInput.value = params.get("am") || "1000";
+    document.getElementById("upiIdText").textContent = CONFIG.pa;
+    syncPresetActiveState();
+
+    function buildQueryString() {
+      const upiParams = new URLSearchParams();
+      upiParams.set("pa", params.get("pa") || CONFIG.pa);
+      upiParams.set("pn", params.get("pn") || CONFIG.pn);
+      if (amountInput.value && Number(amountInput.value) > 0) {
+        upiParams.set("am", Number(amountInput.value).toFixed(2));
+      }
+      upiParams.set("cu", CONFIG.cu);
+
+      const name = payerNameInput.value.trim();
+      if (name) upiParams.set("tn", `Payment by ${name}`);
+
+      return upiParams.toString();
+    }
+
+    function updateLinks() {
+      const queryString = buildQueryString();
+      const genericUpiUrl = `upi://pay?${queryString}`;
+
+      document.getElementById("genericUpiBtn").href = genericUpiUrl;
+      document.getElementById("gpayBtn").href = `tez://upi/pay?${queryString}`;
+      document.getElementById("phonepeBtn").href = `phonepe://pay?${queryString}`;
+      document.getElementById("paytmBtn").href = `paytmmp://pay?${queryString}`;
+      document.getElementById("bhimBtn").href = `bhim://upi/pay?${queryString}`;
+
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(genericUpiUrl)}`;
+      document.getElementById("qrImage").src = qrUrl;
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        amountInput.value = btn.dataset.amount;
+        syncPresetActiveState();
+        updateLinks();
+      });
+    });
+
+    payerNameInput.addEventListener("input", updateLinks);
+    amountInput.addEventListener("input", () => {
+      syncPresetActiveState();
+      updateLinks();
+    });
+    updateLinks();
+
+    // Copy UPI ID button
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIG.pa);
+      } catch {
+        const input = document.createElement("input");
+        input.value = CONFIG.pa;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+      copyBtn.textContent = "Copied!";
+      copyBtn.classList.add("copied");
+      setTimeout(() => {
+        copyBtn.textContent = "Copy UPI ID";
+        copyBtn.classList.remove("copied");
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
