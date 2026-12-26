@@ -1,374 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Donate Now - Vinod K V</title>
   <meta property="og:title" content="Donate Now - Vinod K V" />
-  <meta property="og:description" content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
+  <meta property="og:description"
+    content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
   <meta property="og:url" content="https://vishnu-k-v.github.io/Payment/" />
   <meta property="og:image" content="https://vishnu-k-v.github.io/Payment/preview.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Donate Now - Vinod K V" />
-  <meta name="twitter:description" content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
+  <meta name="twitter:description"
+    content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
   <meta name="twitter:image" content="https://vishnu-k-v.github.io/Payment/preview.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #0f766e;
-      --accent-dark: #0d5e58;
-      --accent-soft: #f0fdfa;
-      --pill: #f1f5f9;
-      --ok: #15803d;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .sheet {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface);
-      border-radius: 24px;
-      padding: 28px 22px 24px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 16px 40px -12px rgba(15, 23, 42, 0.1);
-      border: 1px solid rgba(15, 23, 42, 0.06);
-    }
-
-    /* Payee header */
-    .payee {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #0f172a;
-      color: #fff;
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .payee-name {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .upi-chip {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px 4px 12px;
-      border-radius: 999px;
-      background: var(--pill);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 500;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .upi-chip:hover {
-      background: #e2e8f0;
-      color: var(--ink);
-    }
-
-    .upi-chip.copied {
-      background: #dcfce7;
-      color: var(--ok);
-    }
-
-    .upi-chip svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-    }
-
-    /* Hero Amount Input (UPI-app style) */
-    .amount-stage {
-      text-align: center;
-      padding: 10px 0 18px;
-    }
-
-    .amount-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      max-width: 100%;
-    }
-
-    .currency {
-      font-size: 34px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-right: 4px;
-      user-select: none;
-    }
-
-    .amount-input {
-      font-family: inherit;
-      font-size: 48px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      border: none;
-      outline: none;
-      background: transparent;
-      width: 180px;
-      text-align: left;
-      caret-color: var(--accent);
-      -moz-appearance: textfield;
-    }
-
-    .amount-input::-webkit-outer-spin-button,
-    .amount-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .amount-input::placeholder {
-      color: #cbd5e1;
-    }
-
-    .presets {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .preset-btn {
-      font-family: inherit;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .preset-btn:hover {
-      border-color: #94a3b8;
-    }
-
-    .preset-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #fff;
-    }
-
-    /* Name field (compact, like GPay note) */
-    .name-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 22px;
-    }
-
-    .name-input {
-      font-family: inherit;
-      width: 100%;
-      max-width: 280px;
-      text-align: center;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 500;
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .name-input:focus {
-      background: #fff;
-      border-color: var(--ink);
-    }
-
-    .name-input::placeholder {
-      color: #94a3b8;
-    }
-
-    /* Primary Pay button */
-    .pay-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 14px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .pay-btn:hover {
-      background: var(--accent-dark);
-    }
-
-    .pay-btn:active {
-      transform: scale(0.99);
-    }
-
-    /* App shortcuts */
-    .apps-label {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      margin: 18px 0 10px;
-    }
-
-    .apps-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .app-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 4px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .app-btn:hover {
-      background: var(--bg);
-      border-color: #cbd5e1;
-    }
-
-    .app-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .app-icon svg {
-      width: 30px;
-      height: 30px;
-      display: block;
-    }
-
-    /* Subtle QR toggle for desktop */
-    .qr-toggle-wrap {
-      margin-top: 18px;
-      text-align: center;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-    }
-
-    .qr-toggle {
-      font-family: inherit;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .qr-toggle:hover {
-      color: var(--ink);
-    }
-
-    .qr-panel {
-      display: none;
-      margin-top: 12px;
-      text-align: center;
-    }
-
-    .qr-panel.open {
-      display: block;
-    }
-
-    .qr-panel img {
-      width: 164px;
-      height: 164px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      padding: 6px;
-      background: #fff;
-    }
-
-    .qr-panel p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .footnote {
-      margin-top: 14px;
-      font-size: 11.5px;
-      color: #94a3b8;
-      text-align: center;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <main class="sheet">
     <div class="payee">
@@ -376,7 +29,8 @@
       <h1 class="payee-name">Vinod K V Chikitsa Sahaya Committee</h1>
       <button id="copyBtn" class="upi-chip" type="button" aria-label="Copy UPI ID">
         <span id="upiIdText">9947138555@cnrb</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
           <rect x="9" y="9" width="13" height="13" rx="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
         </svg>
@@ -386,20 +40,11 @@
     <div class="amount-stage">
       <div class="amount-row">
         <span class="currency">₹</span>
-        <input
-          id="amountInput"
-          class="amount-input"
-          type="number"
-          inputmode="decimal"
-          min="1"
-          step="1"
-          value="1000"
-          placeholder="0"
-          aria-label="Amount in rupees"
-        />
+        <input id="amountInput" class="amount-input" type="number" inputmode="decimal" min="1" step="1" value=""
+          placeholder="0" aria-label="Amount in rupees" />
       </div>
       <div class="presets">
-        <button type="button" class="preset-btn active" data-amount="1000">₹1,000</button>
+        <button type="button" class="preset-btn" data-amount="1000">₹1,000</button>
         <button type="button" class="preset-btn" data-amount="2000">₹2,000</button>
         <button type="button" class="preset-btn" data-amount="5000">₹5,000</button>
         <button type="button" class="preset-btn" data-amount="10000">₹10,000</button>
@@ -407,29 +52,25 @@
     </div>
 
     <div class="name-wrap">
-      <input
-        id="payerName"
-        class="name-input"
-        type="text"
-        placeholder="Your name (optional)"
-        aria-label="Your name"
-      />
+      <input id="payerName" class="name-input" type="text" placeholder="Your name (optional)" aria-label="Your name" />
     </div>
 
-    <a id="genericUpiBtn" class="pay-btn" href="#">
-      Pay ₹1,000
-    </a>
+    <a id="genericUpiBtn" class="pay-btn" href="#">Pay with UPI</a>
 
     <p class="apps-label">Or open directly on iPhone / Android</p>
     <div class="apps-row">
       <a id="gpayBtn" class="app-btn" href="#">
         <span class="app-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
-            <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-            <path fill="#4285F4" d="M35.5 24.5c0-.8-.1-1.6-.2-2.4H24v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
-            <path fill="#34A853" d="M24 36.2c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5h-4v3.1c2 4 6.1 6.6 10.8 6.6z"/>
-            <path fill="#FBBC05" d="M17.2 26.5c-.2-.7-.4-1.6-.4-2.5s.1-1.7.4-2.5v-3.1h-4c-.8 1.7-1.3 3.6-1.3 5.6s.5 3.9 1.3 5.6l4-3.1z"/>
-            <path fill="#EA4335" d="M24 16.5c1.8 0 3.3.6 4.6 1.8l3.4-3.4c-2.1-1.9-4.8-3.1-8-3.1-4.7 0-8.8 2.6-10.8 6.6l4 3.1c1-2.9 3.7-5 6.8-5z"/>
+            <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+            <path fill="#4285F4"
+              d="M35.5 24.5c0-.8-.1-1.6-.2-2.4H24v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
+            <path fill="#34A853"
+              d="M24 36.2c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5h-4v3.1c2 4 6.1 6.6 10.8 6.6z" />
+            <path fill="#FBBC05"
+              d="M17.2 26.5c-.2-.7-.4-1.6-.4-2.5s.1-1.7.4-2.5v-3.1h-4c-.8 1.7-1.3 3.6-1.3 5.6s.5 3.9 1.3 5.6l4-3.1z" />
+            <path fill="#EA4335"
+              d="M24 16.5c1.8 0 3.3.6 4.6 1.8l3.4-3.4c-2.1-1.9-4.8-3.1-8-3.1-4.7 0-8.8 2.6-10.8 6.6l4 3.1c1-2.9 3.7-5 6.8-5z" />
           </svg>
         </span>
         GPay
@@ -437,8 +78,9 @@
       <a id="phonepeBtn" class="app-btn" href="#">
         <span class="app-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
-            <rect width="48" height="48" rx="10" fill="#5f259f"/>
-            <path fill="#ffffff" d="M31.6 18.8h-4.7l-4.5-6.2c-.4-.5-1.1-.8-1.7-.6l-2.3.7c-.4.1-.5.5-.3.8l4.3 5.3h-7.8c-.4 0-.7.3-.7.7v1.8c0 .4.3.7.7.7h2.7v6.6c0 4 2.4 6.5 6.3 6.5 1.1 0 2.3-.2 3.3-.6v4.6c0 .4.3.7.7.7h2.6c.4 0 .7-.3.7-.7V22h1.7c.4 0 .7-.3.7-.7v-1.8c0-.4-.3-.7-.7-.7zm-4.7 12.1c-.8.4-1.7.6-2.6.6-2 0-3.1-1-3.1-3.1V22h5.7v8.9z"/>
+            <rect width="48" height="48" rx="10" fill="#5f259f" />
+            <path fill="#ffffff"
+              d="M31.6 18.8h-4.7l-4.5-6.2c-.4-.5-1.1-.8-1.7-.6l-2.3.7c-.4.1-.5.5-.3.8l4.3 5.3h-7.8c-.4 0-.7.3-.7.7v1.8c0 .4.3.7.7.7h2.7v6.6c0 4 2.4 6.5 6.3 6.5 1.1 0 2.3-.2 3.3-.6v4.6c0 .4.3.7.7.7h2.6c.4 0 .7-.3.7-.7V22h1.7c.4 0 .7-.3.7-.7v-1.8c0-.4-.3-.7-.7-.7zm-4.7 12.1c-.8.4-1.7.6-2.6.6-2 0-3.1-1-3.1-3.1V22h5.7v8.9z" />
           </svg>
         </span>
         PhonePe
@@ -446,9 +88,11 @@
       <a id="paytmBtn" class="app-btn" href="#">
         <span class="app-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
-            <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-            <path fill="#002970" d="M8.5 29.5v-11h4.1c2.5 0 4 1.3 4 3.5s-1.5 3.6-4 3.6h-1.6v3.9H8.5zm2.5-6.1h1.4c1.1 0 1.7-.5 1.7-1.4s-.6-1.4-1.7-1.4H11v2.8zm6.7 6.1l3.2-11h2.7l3.2 11h-2.5l-.6-2.3h-2.9l-.6 2.3h-2.5zm3.6-4.3h1.9l-.9-3.6-1 3.6z"/>
-            <path fill="#00BAF2" d="M27.8 29.5v-4.2l-3.4-6.8h2.8l2 4.3 2-4.3h2.7l-3.4 6.8v4.2h-2.7zm7.4 0v-8.8h-2.6v-2.2h7.7v2.2h-2.6v8.8h-2.5z"/>
+            <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+            <path fill="#002970"
+              d="M8.5 29.5v-11h4.1c2.5 0 4 1.3 4 3.5s-1.5 3.6-4 3.6h-1.6v3.9H8.5zm2.5-6.1h1.4c1.1 0 1.7-.5 1.7-1.4s-.6-1.4-1.7-1.4H11v2.8zm6.7 6.1l3.2-11h2.7l3.2 11h-2.5l-.6-2.3h-2.9l-.6 2.3h-2.5zm3.6-4.3h1.9l-.9-3.6-1 3.6z" />
+            <path fill="#00BAF2"
+              d="M27.8 29.5v-4.2l-3.4-6.8h2.8l2 4.3 2-4.3h2.7l-3.4 6.8v4.2h-2.7zm7.4 0v-8.8h-2.6v-2.2h7.7v2.2h-2.6v8.8h-2.5z" />
           </svg>
         </span>
         Paytm
@@ -456,9 +100,9 @@
       <a id="bhimBtn" class="app-btn" href="#">
         <span class="app-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
-            <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-            <polygon points="15,10 27,24 15,38" fill="#008C45"/>
-            <polygon points="21,10 33,24 21,38" fill="#F37920"/>
+            <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+            <polygon points="15,10 27,24 15,38" fill="#008C45" />
+            <polygon points="21,10 33,24 21,38" fill="#F37920" />
           </svg>
         </span>
         BHIM
@@ -478,117 +122,38 @@
 
   <p class="footnote">Payments go directly via your UPI app</p>
 
-  <script>
-    const CONFIG = {
-      pa: "9947138555@cnrb",
-      pn: "Vinod K V Chikitsa Sahaya Committee",
-      cu: "INR"
-    };
+  <div id="confirmBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div id="confirmAsk" class="modal">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <h2 id="confirmTitle">Did your payment succeed?</h2>
+      <p id="confirmText">Please confirm whether your donation went through in your UPI app.</p>
+      <div class="modal-actions">
+        <button id="btnNo" class="btn-no" type="button">No, Try Again</button>
+        <button id="btnYes" class="btn-yes" type="button">Yes, Paid</button>
+      </div>
+    </div>
 
-    const params = new URLSearchParams(window.location.search);
-    const payerNameInput = document.getElementById("payerName");
-    const amountInput = document.getElementById("amountInput");
-    const genericUpiBtn = document.getElementById("genericUpiBtn");
-    const presetButtons = document.querySelectorAll(".preset-btn");
-    const copyBtn = document.getElementById("copyBtn");
-    const upiIdText = document.getElementById("upiIdText");
-    const qrToggle = document.getElementById("qrToggle");
-    const qrPanel = document.getElementById("qrPanel");
+      <div id="confirmThanks" class="modal hidden">
+        <div class="modal-icon success" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2>Thank you!</h2>
+        <p id="thanksText">Your support for Vinod K V Chikitsa Sahaya Committee means a lot.</p>
+        <button id="btnDone" class="btn-done" type="button">Done</button>
+      </div>
+    </div>
 
-    if (params.get("name")) payerNameInput.value = params.get("name");
-    amountInput.value = params.get("am") || "1000";
-    upiIdText.textContent = params.get("pa") || CONFIG.pa;
-
-    function fitAmountWidth() {
-      const len = Math.max((amountInput.value || "0").length, 1);
-      amountInput.style.width = `${Math.min(len + 0.6, 8.5)}ch`;
-    }
-
-    function syncPresetActiveState() {
-      const current = String(Number(amountInput.value));
-      presetButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.amount === current);
-      });
-    }
-
-    function formatINR(value) {
-      const num = Number(value);
-      if (!num || num <= 0) return "";
-      return `₹${num.toLocaleString("en-IN")}`;
-    }
-
-    function buildQueryString() {
-      const upiParams = new URLSearchParams();
-      upiParams.set("pa", params.get("pa") || CONFIG.pa);
-      upiParams.set("pn", params.get("pn") || CONFIG.pn);
-      if (amountInput.value && Number(amountInput.value) > 0) {
-        upiParams.set("am", Number(amountInput.value).toFixed(2));
-      }
-      upiParams.set("cu", CONFIG.cu);
-
-      const name = payerNameInput.value.trim();
-      if (name) upiParams.set("tn", `Payment by ${name}`);
-
-      return upiParams.toString();
-    }
-
-    function updateUI() {
-      fitAmountWidth();
-      syncPresetActiveState();
-
-      const formatted = formatINR(amountInput.value);
-      genericUpiBtn.textContent = formatted ? `Pay ${formatted}` : "Pay with UPI";
-
-      const queryString = buildQueryString();
-      const genericUpiUrl = `upi://pay?${queryString}`;
-
-      genericUpiBtn.href = genericUpiUrl;
-      document.getElementById("gpayBtn").href = `tez://upi/pay?${queryString}`;
-      document.getElementById("phonepeBtn").href = `phonepe://pay?${queryString}`;
-      document.getElementById("paytmBtn").href = `paytmmp://pay?${queryString}`;
-      document.getElementById("bhimBtn").href = `bhim://upi/pay?${queryString}`;
-
-      document.getElementById("qrImage").src =
-        `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(genericUpiUrl)}`;
-    }
-
-    presetButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        amountInput.value = btn.dataset.amount;
-        updateUI();
-      });
-    });
-
-    payerNameInput.addEventListener("input", updateUI);
-    amountInput.addEventListener("input", updateUI);
-    updateUI();
-
-    copyBtn.addEventListener("click", async () => {
-      const id = params.get("pa") || CONFIG.pa;
-      try {
-        await navigator.clipboard.writeText(id);
-      } catch {
-        const input = document.createElement("input");
-        input.value = id;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        document.body.removeChild(input);
-      }
-      upiIdText.textContent = "Copied!";
-      copyBtn.classList.add("copied");
-      setTimeout(() => {
-        upiIdText.textContent = id;
-        copyBtn.classList.remove("copied");
-      }, 1800);
-    });
-
-    qrToggle.addEventListener("click", () => {
-      const isOpen = qrPanel.classList.toggle("open");
-      qrToggle.textContent = isOpen
-        ? "Hide QR code"
-        : "Paying from another device? Show QR code";
-    });
-  </script>
+    <script src="app.js" defer></script>
 </body>
+
 </html>
