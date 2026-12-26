@@ -4,13 +4,19 @@ const CONFIG = {
   pa: "9947138555@cnrb",
   pn: "Vinod K V Chikitsa Sahaya Committee",
   cu: "INR",
-  returnDelayMs: 1500
+  returnDelayMs: 1500,
+  // Paste your Google Apps Script Web App URL here to save payments to Google Sheets
+  logEndpoint: "https://script.google.com/macros/s/AKfycbyDb0O_oJU96Voz3C1oWASXTNSfziIaDPNo9TGK97Y1_F5NbSf-stifyVc_dV9LO2ag/exec"
 };
 
 const params = new URLSearchParams(window.location.search);
 
 const elements = {
   payerName: document.getElementById("payerName"),
+  anonCheck: document.getElementById("anonCheck"),
+  nameNudge: document.getElementById("nameNudge"),
+  nudgeEnterName: document.getElementById("nudgeEnterName"),
+  nudgeContinueAnon: document.getElementById("nudgeContinueAnon"),
   amountInput: document.getElementById("amountInput"),
   genericUpiBtn: document.getElementById("genericUpiBtn"),
   gpayBtn: document.getElementById("gpayBtn"),
@@ -28,12 +34,20 @@ const elements = {
   confirmThanks: document.getElementById("confirmThanks"),
   confirmText: document.getElementById("confirmText"),
   thanksText: document.getElementById("thanksText"),
+  lateNameWrap: document.getElementById("lateNameWrap"),
+  lateNameInput: document.getElementById("lateNameInput"),
+  btnSaveLateName: document.getElementById("btnSaveLateName"),
   btnYes: document.getElementById("btnYes"),
   btnNo: document.getElementById("btnNo"),
   btnDone: document.getElementById("btnDone")
 };
 
 let paymentStartedAt = 0;
+let selectedApp = "";
+let amountType = "Custom";
+let lastAttemptId = "";
+let lastTimeInAppSec = 0;
+let pendingPayHref = "";
 
 function getPayeeId() {
   return params.get("pa") || CONFIG.pa;
@@ -61,6 +75,11 @@ function formatINR(value) {
   return `₹${num.toLocaleString("en-IN")}`;
 }
 
+function getEffectiveName() {
+  if (elements.anonCheck.checked) return "";
+  return elements.payerName.value.trim();
+}
+
 function buildQueryString() {
   const upiParams = new URLSearchParams();
   upiParams.set("pa", getPayeeId());
@@ -72,7 +91,7 @@ function buildQueryString() {
 
   upiParams.set("cu", CONFIG.cu);
 
-  const name = elements.payerName.value.trim();
+  const name = getEffectiveName();
   if (name) upiParams.set("tn", `Payment by ${name}`);
 
   return upiParams.toString();
@@ -119,13 +138,55 @@ async function copyUpiId() {
   }, 1800);
 }
 
-function markPaymentStarted() {
+function getDeviceInfo() {
+  const ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) return "Android";
+  if (/iphone|ipad|ipod/i.test(ua)) return "iPhone / iOS";
+  return "Desktop";
+}
+
+function logPayment(status) {
+  if (!CONFIG.logEndpoint) return;
+
+  const payload = {
+    attemptId: lastAttemptId,
+    timestamp: new Date().toISOString(),
+    name: getEffectiveName() || "Anonymous",
+    amount: elements.amountInput.value || "",
+    amountType,
+    app: selectedApp || "Unknown",
+    status,
+    timeInAppSec: lastTimeInAppSec,
+    device: getDeviceInfo(),
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+    language: navigator.language || "",
+    screen: `${window.screen.width}x${window.screen.height}`,
+    referrer: document.referrer || "Direct"
+  };
+
+  fetch(CONFIG.logEndpoint, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).catch(() => {
+    // Logging must never block the donor's thank-you flow
+  });
+}
+
+function markPaymentStarted(appName) {
+  selectedApp = appName;
   paymentStartedAt = Date.now();
+  lastAttemptId = Math.random().toString(36).slice(2, 8).toUpperCase();
+  lastTimeInAppSec = 0;
 }
 
 function maybeShowConfirm() {
   if (!paymentStartedAt) return;
-  if (Date.now() - paymentStartedAt < CONFIG.returnDelayMs) return;
+  const elapsedMs = Date.now() - paymentStartedAt;
+  if (elapsedMs < CONFIG.returnDelayMs) return;
+
+  lastTimeInAppSec = Math.round(elapsedMs / 1000);
 
   const amt = formatINR(elements.amountInput.value);
   elements.confirmText.textContent = amt
@@ -149,12 +210,43 @@ function init() {
   elements.presetButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       elements.amountInput.value = btn.dataset.amount;
+      amountType = "Preset";
       updateUI();
     });
   });
 
-  elements.payerName.addEventListener("input", updateUI);
-  elements.amountInput.addEventListener("input", updateUI);
+  elements.payerName.addEventListener("input", () => {
+    elements.nameNudge.classList.add("hidden");
+    elements.payerName.classList.remove("highlight");
+    updateUI();
+  });
+
+  elements.anonCheck.addEventListener("change", () => {
+    const isAnon = elements.anonCheck.checked;
+    elements.payerName.disabled = isAnon;
+    elements.nameNudge.classList.add("hidden");
+    elements.payerName.classList.remove("highlight");
+    updateUI();
+  });
+
+  elements.nudgeEnterName.addEventListener("click", () => {
+    elements.nameNudge.classList.add("hidden");
+    elements.payerName.focus();
+  });
+
+  elements.nudgeContinueAnon.addEventListener("click", () => {
+    elements.anonCheck.checked = true;
+    elements.payerName.disabled = true;
+    elements.nameNudge.classList.add("hidden");
+    elements.payerName.classList.remove("highlight");
+    updateUI();
+    markPaymentStarted(selectedApp || "UPI Chooser");
+  });
+
+  elements.amountInput.addEventListener("input", () => {
+    amountType = "Custom";
+    updateUI();
+  });
   elements.copyBtn.addEventListener("click", copyUpiId);
 
   elements.qrToggle.addEventListener("click", () => {
@@ -165,14 +257,28 @@ function init() {
   });
 
   const payTriggers = [
-    elements.genericUpiBtn,
-    elements.gpayBtn,
-    elements.phonepeBtn,
-    elements.paytmBtn,
-    elements.bhimBtn
+    { el: elements.genericUpiBtn, name: "UPI Chooser" },
+    { el: elements.gpayBtn, name: "GPay" },
+    { el: elements.phonepeBtn, name: "PhonePe" },
+    { el: elements.paytmBtn, name: "Paytm" },
+    { el: elements.bhimBtn, name: "BHIM" }
   ];
 
-  payTriggers.forEach((el) => el.addEventListener("click", markPaymentStarted));
+  payTriggers.forEach(({ el, name }) => {
+    el.addEventListener("click", (e) => {
+      if (!elements.anonCheck.checked && !elements.payerName.value.trim()) {
+        e.preventDefault();
+        selectedApp = name;
+        pendingPayHref = el.href;
+        elements.nudgeContinueAnon.href = pendingPayHref;
+        elements.nameNudge.classList.remove("hidden");
+        elements.payerName.classList.add("highlight");
+        elements.payerName.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      markPaymentStarted(name);
+    });
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") maybeShowConfirm();
@@ -180,11 +286,25 @@ function init() {
   window.addEventListener("focus", maybeShowConfirm);
 
   elements.btnYes.addEventListener("click", () => {
+    logPayment("Paid (User Confirmed)");
     elements.confirmAsk.classList.add("hidden");
     elements.confirmThanks.classList.remove("hidden");
+
+    const needsLateName = !elements.anonCheck.checked && !elements.payerName.value.trim();
+    elements.lateNameWrap.classList.toggle("hidden", !needsLateName);
+    if (needsLateName) elements.lateNameInput.value = "";
+  });
+
+  elements.btnSaveLateName.addEventListener("click", () => {
+    const lateName = elements.lateNameInput.value.trim();
+    if (!lateName) return;
+    elements.payerName.value = lateName;
+    logPayment("Paid (Name Added After)");
+    elements.lateNameWrap.classList.add("hidden");
   });
 
   elements.btnNo.addEventListener("click", () => {
+    logPayment("Not Completed");
     elements.confirmBackdrop.classList.remove("open");
   });
 

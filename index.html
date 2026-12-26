@@ -52,7 +52,19 @@
     </div>
 
     <div class="name-wrap">
-      <input id="payerName" class="name-input" type="text" placeholder="Your name (optional)" aria-label="Your name" />
+      <label class="name-label" for="payerName">Your name</label>
+      <input id="payerName" class="name-input" type="text" placeholder="Enter your name" autocomplete="name" aria-label="Your name" />
+      <label class="anon-check">
+        <input id="anonCheck" type="checkbox" />
+        <span>Donate anonymously</span>
+      </label>
+      <div id="nameNudge" class="name-nudge hidden">
+        <span>No name entered</span>
+        <div class="nudge-actions">
+          <button id="nudgeEnterName" type="button">Enter name</button>
+          <a id="nudgeContinueAnon" href="#">Continue anonymously</a>
+        </div>
+      </div>
     </div>
 
     <a id="genericUpiBtn" class="pay-btn" href="#">Pay with UPI</a>
@@ -149,6 +161,10 @@
       </div>
       <h2>Thank you!</h2>
       <p id="thanksText">Your support for Vinod K V Chikitsa Sahaya Committee means a lot.</p>
+      <div id="lateNameWrap" class="late-name-wrap hidden">
+        <input id="lateNameInput" class="name-input" type="text" placeholder="Enter your name" autocomplete="name" aria-label="Enter your name" />
+        <button id="btnSaveLateName" class="btn-yes btn-full" type="button">Save Name</button>
+      </div>
       <button id="btnDone" class="btn-done" type="button">Done</button>
     </div>
   </div>
