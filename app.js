@@ -15,7 +15,7 @@ const I18N = {
     viewAppeal: "View Appeal",
     committeeTitle: "Vinod K V Chikitsa Sahaya Committee",
     trustPill: "Verified Committee • Direct to Bank A/C",
-    appealDetailsToggle: "Appeal & Committee Details",
+    appealDetailsToggle: "Appeal Details",
     appealInlineBody: "Official medical relief appeal managed by the Vinod K V Chikitsa Sahaya Committee. All funds go directly to Kerala Grameen Bank A/C 40669101061789.",
     hospitalDetails: "Aster ID: 501977422 • Dr. Sudeep Vaniyath • Aster MIMS, Calicut",
     viewPosterFull: "View appeal poster →",
@@ -48,7 +48,7 @@ const I18N = {
     viewAppeal: "അഭ്യർത്ഥന കാണുക",
     committeeTitle: "വിനോദ് കെ വി ചികിത്സാ സഹായ സമിതി",
     trustPill: "അംഗീകൃത സമിതി • നേരിട്ട് ബാങ്ക് അക്കൗണ്ടിലേക്ക്",
-    appealDetailsToggle: "അഭ്യർത്ഥനയും സമിതി വിവരങ്ങളും",
+    appealDetailsToggle: "അഭ്യർത്ഥന വിവരങ്ങൾ",
     appealInlineBody: "വിനോദ് കെ വി ചികിത്സാ സഹായ സമിതിയുടെ ഔദ്യോഗിക അഭ്യർത്ഥന. എല്ലാ സംഭാവനകളും നേരിട്ട് കേരള ഗ്രാമീൺ ബാങ്ക് അക്കൗണ്ട് 40669101061789-ലേക്ക് എത്തുന്നു.",
     hospitalDetails: "ആസ്റ്റർ ഐ.ഡി: 501977422 • ഡോ. സുദീപ് വാണിയത്ത് • ആസ്റ്റർ മിംസ്, കോഴിക്കോട്",
     viewPosterFull: "അഭ്യർത്ഥന പോസ്റ്റർ കാണുക →",
@@ -96,7 +96,6 @@ const el = {
   langMlBtn: document.getElementById("langMlBtn"),
   copyBtn: document.getElementById("copyBtn"),
   upiIdText: document.getElementById("upiIdText"),
-  topAppealBtn: document.getElementById("topAppealBtn"),
   appealToggleBtn: document.getElementById("appealToggleBtn"),
   appealDetailsPanel: document.getElementById("appealDetailsPanel"),
   inlinePosterBtn: document.getElementById("inlinePosterBtn"),
@@ -359,7 +358,6 @@ function init() {
 
   el.openQrSheetBtn.addEventListener("click", () => openSheet(el.qrSheet));
   el.openBankSheetBtn.addEventListener("click", () => openSheet(el.bankSheet));
-  el.topAppealBtn.addEventListener("click", () => openSheet(el.posterSheet));
   if (el.appealToggleBtn) {
     el.appealToggleBtn.addEventListener("click", () => {
       const expanded = el.appealToggleBtn.getAttribute("aria-expanded") === "true";

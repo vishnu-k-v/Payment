@@ -1,37 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Donate Now - Vinod K V</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d6e6e'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='26' font-weight='700'%3EVK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d6e6e'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='26' font-weight='700'%3EVK%3C/text%3E%3C/svg%3E" />
   <meta property="og:title" content="Donate Now - Vinod K V" />
-  <meta property="og:description" content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
+  <meta property="og:description"
+    content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
   <meta property="og:url" content="https://support-vinod.vercel.app/" />
   <meta property="og:image" content="https://support-vinod.vercel.app/preview.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Donate Now - Vinod K V" />
-  <meta name="twitter:description" content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
+  <meta name="twitter:description"
+    content="Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app." />
   <meta name="twitter:image" content="https://support-vinod.vercel.app/preview.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <div class="page">
     <!-- Top Curved Split-Hero Band -->
     <section class="hero-band">
       <header class="hero-top">
-        <button id="topAppealBtn" type="button" class="appeal-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
-          <span data-i18n="viewAppeal">View Appeal</span>
-        </button>
-
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button id="langEnBtn" type="button" class="lang-btn active" aria-pressed="true">EN</button>
           <button id="langMlBtn" type="button" class="lang-btn" aria-pressed="false">മലയാളം</button>
@@ -41,7 +38,8 @@
       <div class="avatar-wrap">
         <div class="avatar">VK</div>
         <span class="verified-dot" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </span>
@@ -51,7 +49,8 @@
         <h1 class="payee-name" data-i18n="committeeTitle">Vinod K V Chikitsa Sahaya Committee</h1>
         <button id="copyBtn" class="upi-chip" type="button" aria-label="Copy UPI ID">
           <span id="upiIdText">9947138555@cnrb</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -60,20 +59,23 @@
         <div class="appeal-box">
           <button id="appealToggleBtn" type="button" class="appeal-toggle" aria-expanded="false">
             <span class="appeal-toggle-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="12" y1="16" x2="12" y2="12"></line>
                 <line x1="12" y1="8" x2="12.01" y2="8"></line>
               </svg>
-              <span data-i18n="appealDetailsToggle">Appeal &amp; Committee Details</span>
+              <span data-i18n="appealDetailsToggle">Appeal Details</span>
             </span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
           <div id="appealDetailsPanel" class="appeal-body" hidden>
             <p data-i18n="appealInlineBody">
-              Official medical relief appeal managed by the Vinod K V Chikitsa Sahaya Committee. All funds go directly to Kerala Grameen Bank A/C 40669101061789.
+              Official medical relief appeal managed by the Vinod K V Chikitsa Sahaya Committee. All funds go directly
+              to Kerala Grameen Bank A/C 40669101061789.
             </p>
             <p data-i18n="hospitalDetails">
               Aster ID: 501977422 • Dr. Sudeep Vaniyath • Aster MIMS, Calicut
@@ -102,7 +104,8 @@
         <span class="amount-label" data-i18n="enterAmountLabel">Enter amount</span>
         <div class="amount-row">
           <span class="currency">₹</span>
-          <input id="amountInput" class="amount-input" type="number" inputmode="decimal" min="1" step="1" value="" placeholder="0" aria-label="Amount in rupees" />
+          <input id="amountInput" class="amount-input" type="number" inputmode="decimal" min="1" step="1" value=""
+            placeholder="0" aria-label="Amount in rupees" />
         </div>
       </label>
       <p id="amountError" class="amount-error hidden" data-i18n="amountError">Please enter an amount</p>
@@ -111,12 +114,14 @@
       <article class="card donor-card">
         <div id="donorNameWrapper" class="name-wrap">
           <label class="name-label" for="payerName" data-i18n="nameLabel">Your name</label>
-          <input id="payerName" class="name-input" type="text" placeholder="Full name" autocomplete="name" aria-label="Your name" />
+          <input id="payerName" class="name-input" type="text" placeholder="Full name" autocomplete="name"
+            aria-label="Your name" />
         </div>
 
         <label class="anon-row">
           <span class="anon-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
               <line x1="1" y1="1" x2="23" y2="23"></line>
             </svg>
@@ -145,10 +150,14 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
-                <path fill="#4285F4" d="M35.5 24.5c0-.8-.1-1.6-.2-2.4H24v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
-                <path fill="#34A853" d="M24 36.2c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5h-4v3.1c2 4 6.1 6.6 10.8 6.6z" />
-                <path fill="#FBBC05" d="M17.2 26.5c-.2-.7-.4-1.6-.4-2.5s.1-1.7.4-2.5v-3.1h-4c-.8 1.7-1.3 3.6-1.3 5.6s.5 3.9 1.3 5.6l4-3.1z" />
-                <path fill="#EA4335" d="M24 16.5c1.8 0 3.3.6 4.6 1.8l3.4-3.4c-2.1-1.9-4.8-3.1-8-3.1-4.7 0-8.8 2.6-10.8 6.6l4 3.1c1-2.9 3.7-5 6.8-5z" />
+                <path fill="#4285F4"
+                  d="M35.5 24.5c0-.8-.1-1.6-.2-2.4H24v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
+                <path fill="#34A853"
+                  d="M24 36.2c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5h-4v3.1c2 4 6.1 6.6 10.8 6.6z" />
+                <path fill="#FBBC05"
+                  d="M17.2 26.5c-.2-.7-.4-1.6-.4-2.5s.1-1.7.4-2.5v-3.1h-4c-.8 1.7-1.3 3.6-1.3 5.6s.5 3.9 1.3 5.6l4-3.1z" />
+                <path fill="#EA4335"
+                  d="M24 16.5c1.8 0 3.3.6 4.6 1.8l3.4-3.4c-2.1-1.9-4.8-3.1-8-3.1-4.7 0-8.8 2.6-10.8 6.6l4 3.1c1-2.9 3.7-5 6.8-5z" />
               </svg>
             </span>
             GPay
@@ -157,7 +166,8 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#5f259f" />
-                <path fill="#ffffff" d="M31.6 18.8h-4.7l-4.5-6.2c-.4-.5-1.1-.8-1.7-.6l-2.3.7c-.4.1-.5.5-.3.8l4.3 5.3h-7.8c-.4 0-.7.3-.7.7v1.8c0 .4.3.7.7.7h2.7v6.6c0 4 2.4 6.5 6.3 6.5 1.1 0 2.3-.2 3.3-.6v4.6c0 .4.3.7.7.7h2.6c.4 0 .7-.3.7-.7V22h1.7c.4 0 .7-.3.7-.7v-1.8c0-.4-.3-.7-.7-.7zm-4.7 12.1c-.8.4-1.7.6-2.6.6-2 0-3.1-1-3.1-3.1V22h5.7v8.9z" />
+                <path fill="#ffffff"
+                  d="M31.6 18.8h-4.7l-4.5-6.2c-.4-.5-1.1-.8-1.7-.6l-2.3.7c-.4.1-.5.5-.3.8l4.3 5.3h-7.8c-.4 0-.7.3-.7.7v1.8c0 .4.3.7.7.7h2.7v6.6c0 4 2.4 6.5 6.3 6.5 1.1 0 2.3-.2 3.3-.6v4.6c0 .4.3.7.7.7h2.6c.4 0 .7-.3.7-.7V22h1.7c.4 0 .7-.3.7-.7v-1.8c0-.4-.3-.7-.7-.7zm-4.7 12.1c-.8.4-1.7.6-2.6.6-2 0-3.1-1-3.1-3.1V22h5.7v8.9z" />
               </svg>
             </span>
             PhonePe
@@ -166,8 +176,10 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
-                <path fill="#002970" d="M8.5 29.5v-11h4.1c2.5 0 4 1.3 4 3.5s-1.5 3.6-4 3.6h-1.6v3.9H8.5zm2.5-6.1h1.4c1.1 0 1.7-.5 1.7-1.4s-.6-1.4-1.7-1.4H11v2.8zm6.7 6.1l3.2-11h2.7l3.2 11h-2.5l-.6-2.3h-2.9l-.6 2.3h-2.5zm3.6-4.3h1.9l-.9-3.6-1 3.6z" />
-                <path fill="#00BAF2" d="M27.8 29.5v-4.2l-3.4-6.8h2.8l2 4.3 2-4.3h2.7l-3.4 6.8v4.2h-2.7zm7.4 0v-8.8h-2.6v-2.2h7.7v2.2h-2.6v8.8h-2.5z" />
+                <path fill="#002970"
+                  d="M8.5 29.5v-11h4.1c2.5 0 4 1.3 4 3.5s-1.5 3.6-4 3.6h-1.6v3.9H8.5zm2.5-6.1h1.4c1.1 0 1.7-.5 1.7-1.4s-.6-1.4-1.7-1.4H11v2.8zm6.7 6.1l3.2-11h2.7l3.2 11h-2.5l-.6-2.3h-2.9l-.6 2.3h-2.5zm3.6-4.3h1.9l-.9-3.6-1 3.6z" />
+                <path fill="#00BAF2"
+                  d="M27.8 29.5v-4.2l-3.4-6.8h2.8l2 4.3 2-4.3h2.7l-3.4 6.8v4.2h-2.7zm7.4 0v-8.8h-2.6v-2.2h7.7v2.2h-2.6v8.8h-2.5z" />
               </svg>
             </span>
             Paytm
@@ -186,7 +198,8 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#3a1c71" />
-                <text x="24" y="30" text-anchor="middle" fill="#a3ff12" font-family="Inter, sans-serif" font-size="18" font-weight="800">s$</text>
+                <text x="24" y="30" text-anchor="middle" fill="#a3ff12" font-family="Inter, sans-serif" font-size="18"
+                  font-weight="800">s$</text>
               </svg>
             </span>
             super.money
@@ -195,7 +208,8 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#111111" />
-                <path d="M16 14h16v14l-8 7-8-7V14z" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M16 14h16v14l-8 7-8-7V14z" fill="none" stroke="#ffffff" stroke-width="2.5"
+                  stroke-linejoin="round" />
                 <path d="M20 19h8v6l-4 3.5-4-3.5v-6z" fill="#ffffff" />
               </svg>
             </span>
@@ -205,7 +219,8 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#232f3e" />
-                <text x="24" y="27" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19" font-weight="800">a</text>
+                <text x="24" y="27" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="19"
+                  font-weight="800">a</text>
                 <path d="M14 31c6 4 14 4 20 0" fill="none" stroke="#ff9900" stroke-width="2.8" stroke-linecap="round" />
               </svg>
             </span>
@@ -215,7 +230,8 @@
             <span class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <rect width="48" height="48" rx="10" fill="#0072ff" />
-                <text x="24" y="31" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">M</text>
+                <text x="24" y="31" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="20"
+                  font-weight="800">M</text>
               </svg>
             </span>
             MobiKwik
@@ -224,7 +240,8 @@
 
         <div class="method-divider">
           <button id="openQrSheetBtn" type="button" class="btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7"></rect>
               <rect x="14" y="3" width="7" height="7"></rect>
               <rect x="3" y="14" width="7" height="7"></rect>
@@ -234,7 +251,8 @@
           </button>
 
           <button id="openBankSheetBtn" type="button" class="btn-secondary">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <line x1="3" y1="22" x2="21" y2="22"></line>
               <line x1="6" y1="18" x2="6" y2="11"></line>
               <line x1="10" y1="18" x2="10" y2="11"></line>
@@ -249,7 +267,8 @@
 
       <!-- Share on WhatsApp -->
       <a id="sharePageBtn" class="btn-wa" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <circle cx="18" cy="5" r="3"></circle>
           <circle cx="6" cy="12" r="3"></circle>
           <circle cx="18" cy="19" r="3"></circle>
@@ -273,7 +292,8 @@
     <div class="bottom-bar">
       <div class="bottom-inner">
         <a id="genericUpiBtn" class="pay-btn" href="#">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
@@ -337,7 +357,8 @@
       <div id="confirmAsk" class="modal">
         <div class="modal-hero">
           <div class="modal-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
               <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -360,4 +381,5 @@
 
   <script src="app.js" defer></script>
 </body>
+
 </html>
