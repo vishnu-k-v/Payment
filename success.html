@@ -12,41 +12,34 @@
 </head>
 <body>
   <div class="page">
-    <header class="top-bar">
-      <a href="index.html" class="back-chip">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
+    <!-- Curved Split-Hero Header -->
+    <section class="hero-band">
+      <header class="hero-top">
+        <a href="index.html" class="back-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-i18n="backToAppeal">Back to Appeal</span>
+        </a>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button id="langEnBtn" type="button" class="lang-btn active" aria-pressed="true">EN</button>
+          <button id="langMlBtn" type="button" class="lang-btn" aria-pressed="false">മലയാളം</button>
+        </div>
+      </header>
+
+      <div class="check-circle" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
-        <span data-i18n="backToAppeal">Back to Appeal</span>
-      </a>
-
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button id="langEnBtn" type="button" class="lang-btn active" aria-pressed="true">EN</button>
-        <button id="langMlBtn" type="button" class="lang-btn" aria-pressed="false">മലയാളം</button>
       </div>
-    </header>
 
-    <main class="content">
-      <!-- Confirmation Hero -->
-      <article class="card hero">
-        <div class="check-outer" aria-hidden="true">
-          <div class="check-inner">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-        </div>
-
-        <div>
-          <h1 data-i18n="thankYouTitle">Thank You for Your Kindness</h1>
-          <p class="hero-sub" data-i18n="thankYouSubtitle">
-            Your contribution has been directed to the committee account.
-          </p>
-        </div>
-
-        <div id="amountVal" class="hero-amount">₹0</div>
-
+      <div class="hero-copy">
+        <h1 data-i18n="thankYouTitle">Thank You for Your Kindness</h1>
+        <p class="hero-sub" data-i18n="thankYouSubtitle">
+          Your contribution has been directed to the committee account.
+        </p>
         <div class="status-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -54,7 +47,15 @@
           </svg>
           <span data-i18n="statusPill">Recorded • Direct to Bank A/C</span>
         </div>
-      </article>
+      </div>
+    </section>
+
+    <main class="content">
+      <!-- Amount Paid Card -->
+      <div class="card amount-card">
+        <span class="amount-label" data-i18n="amountPaidLabel">Amount paid</span>
+        <div id="amountVal" class="hero-amount">₹0</div>
+      </div>
 
       <!-- Donation Receipt -->
       <article class="card">
@@ -202,6 +203,7 @@
         thankYouTitle: "Thank You for Your Kindness",
         thankYouSubtitle: "Your contribution has been directed to the committee account.",
         statusPill: "Recorded • Direct to Bank A/C",
+        amountPaidLabel: "Amount paid",
         receiptTitle: "Donation Summary",
         copyId: "Copy ID",
         recipientLabel: "Recipient",
@@ -219,6 +221,7 @@
         thankYouTitle: "നിങ്ങളുടെ സഹായത്തിന് നന്ദി",
         thankYouSubtitle: "നിങ്ങളുടെ സംഭാവന നേരിട്ട് സമിതിയുടെ ബാങ്ക് അക്കൗണ്ടിലേക്ക് നിർദ്ദേശിച്ചു.",
         statusPill: "രേഖപ്പെടുത്തി • നേരിട്ട് ബാങ്ക് അക്കൗണ്ടിലേക്ക്",
+        amountPaidLabel: "നൽകിയ തുക",
         receiptTitle: "സംഭാവന വിവരങ്ങൾ",
         copyId: "ഐ.ഡി പകർത്തുക",
         recipientLabel: "സ്വീകർത്താവ്",
