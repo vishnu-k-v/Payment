@@ -75,6 +75,9 @@
             <p data-i18n="appealInlineBody">
               Official medical relief appeal managed by the Vinod K V Chikitsa Sahaya Committee. All funds go directly to Kerala Grameen Bank A/C 40669101061789.
             </p>
+            <p data-i18n="hospitalDetails">
+              Aster ID: 501977422 • Dr. Sudeep Vaniyath • Aster MIMS, Calicut
+            </p>
             <button id="inlinePosterBtn" type="button" class="poster-inline-btn" data-i18n="viewPosterFull">
               View appeal poster →
             </button>
@@ -84,6 +87,7 @@
 
       <!-- Preset Amounts inside Hero -->
       <div class="presets" role="group" aria-label="Preset donation amounts">
+        <button type="button" class="preset-btn" data-amount="500">₹500</button>
         <button type="button" class="preset-btn" data-amount="1000">₹1,000</button>
         <button type="button" class="preset-btn" data-amount="2000">₹2,000</button>
         <button type="button" class="preset-btn" data-amount="5000">₹5,000</button>
@@ -254,6 +258,15 @@
         </svg>
         <span data-i18n="shareBtn">Share on WhatsApp</span>
       </a>
+
+      <!-- Recent Contributions (auto-shows when doGet() is deployed) -->
+      <article id="recentCard" class="card" hidden>
+        <div class="apps-head">
+          <h2 data-i18n="recentTitle">Recent Contributions</h2>
+          <span data-i18n="recentPrivacy">Names hidden</span>
+        </div>
+        <ul id="recentList" class="recent-list"></ul>
+      </article>
     </main>
 
     <!-- Sticky Bottom Pill CTA -->
@@ -319,21 +332,25 @@
       </div>
     </div>
 
-    <!-- Return-from-app Confirmation Modal -->
+    <!-- Return-from-app Confirmation Sheet -->
     <div id="confirmBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
       <div id="confirmAsk" class="modal">
-        <div class="modal-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
+        <div class="modal-hero">
+          <div class="modal-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h2 id="confirmTitle" data-i18n="confirmTitle">Did your payment succeed?</h2>
         </div>
-        <h2 id="confirmTitle">Did your payment succeed?</h2>
-        <p id="confirmText">Please confirm whether your donation went through in your UPI app.</p>
-        <div class="modal-actions">
-          <button id="btnNo" class="btn-no" type="button">No, Try Again</button>
-          <button id="btnYes" class="btn-yes" type="button">Yes, Paid</button>
+        <div class="modal-body">
+          <p id="confirmText">Please confirm whether your donation went through in your UPI app.</p>
+          <div class="modal-actions">
+            <button id="btnNo" class="btn-no" type="button" data-i18n="btnNo">No, Try Again</button>
+            <button id="btnYes" class="btn-yes" type="button" data-i18n="btnYes">Yes, Paid</button>
+          </div>
         </div>
       </div>
     </div>

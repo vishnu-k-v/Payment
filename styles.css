@@ -275,22 +275,23 @@ body {
 .presets {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
   padding-top: 4px;
 }
 
 .preset-btn {
   font-family: inherit;
-  padding: 9px 4px;
+  padding: 8px 2px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.38);
   background: transparent;
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
@@ -821,16 +822,15 @@ body {
   border: 1px solid var(--outline);
 }
 
-/* Return-from-app Confirmation Modal */
+/* Return-from-app Confirmation Sheet (matches split-hero theme) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(24, 28, 28, 0.45);
   backdrop-filter: blur(2px);
   display: none;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 20px;
   z-index: 50;
 }
 
@@ -840,33 +840,45 @@ body {
 
 .modal {
   width: 100%;
-  max-width: 360px;
+  max-width: 448px;
   background: var(--surface);
-  border-radius: 24px;
-  padding: 24px 20px 20px;
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
   text-align: center;
-  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 -10px 32px rgba(15, 23, 42, 0.2);
+}
+
+.modal-hero {
+  background: var(--primary);
+  color: #fff;
+  padding: 24px 20px 20px;
+  border-radius: 0 0 24px 24px;
 }
 
 .modal-icon {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: var(--primary-container);
+  background: #fff;
   color: var(--primary);
+  border: 3px solid var(--primary-container);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 12px;
 }
 
-.modal h2 {
-  font-size: 18px;
+.modal-hero h2 {
+  font-size: 19px;
   font-weight: 700;
-  margin-bottom: 6px;
+  color: #fff;
 }
 
-.modal p {
+.modal-body {
+  padding: 20px 20px 24px;
+}
+
+.modal-body p {
   font-size: 14px;
   color: var(--muted);
   line-height: 1.45;
@@ -882,7 +894,7 @@ body {
 .btn-yes,
 .btn-no {
   font-family: inherit;
-  padding: 12px 14px;
+  padding: 13px 14px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
@@ -925,4 +937,45 @@ body {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   z-index: 60;
   white-space: nowrap;
+}
+
+/* Recent Contributions list */
+.recent-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-low);
+  font-size: 13px;
+}
+
+.recent-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.recent-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.recent-time {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.recent-amt {
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
 }
