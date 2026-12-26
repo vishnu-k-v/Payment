@@ -5,7 +5,6 @@
   --ink: #181c1c;
   --muted: #3e4948;
   --outline: #d5dfde;
-  --outline-strong: #6e7979;
   --primary: #0d6e6e;
   --primary-container: #d8f7f6;
   --on-primary-container: #003737;
@@ -39,9 +38,22 @@ body {
   padding-bottom: 96px;
 }
 
-/* Top bar */
-.top-bar {
-  padding: 16px 16px 8px;
+/* Curved Teal Split-Hero Band */
+.hero-band {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 0 0 28px 28px;
+  padding: 16px 16px 22px;
+  box-shadow: 0 6px 20px -6px rgba(13, 110, 110, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.hero-top {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,23 +67,22 @@ body {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background 0.15s ease;
 }
 
 .appeal-chip:hover {
-  background: var(--surface-low);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .appeal-chip svg {
   width: 14px;
   height: 14px;
-  color: var(--primary);
 }
 
 .lang-switch {
@@ -79,16 +90,14 @@ body {
   align-items: center;
   padding: 3px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.38);
 }
 
 .lang-btn {
   font-family: inherit;
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: #fff;
   font-size: 12px;
   font-weight: 600;
   padding: 5px 11px;
@@ -98,52 +107,29 @@ body {
 }
 
 .lang-btn.active {
-  background: var(--primary);
-  color: #fff;
-}
-
-/* Main Bento grid */
-.content {
-  padding: 8px 16px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  border-radius: 24px;
-  padding: 20px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-}
-
-/* 1. Trust & Header Card */
-.payee {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
+  background: #fff;
+  color: var(--primary);
 }
 
 .avatar-wrap {
   position: relative;
   display: inline-flex;
+  margin-top: 2px;
 }
 
 .avatar {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--inverse);
-  color: var(--inverse-ink);
-  font-weight: 700;
+  background: #fff;
+  color: var(--primary);
+  font-weight: 800;
   font-size: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--primary-container);
+  border: 3px solid var(--primary-container);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
 .verified-dot {
@@ -153,12 +139,12 @@ body {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--surface);
+  border: 2px solid var(--primary);
 }
 
 .verified-dot svg {
@@ -170,71 +156,59 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .payee-name {
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: #fff;
 }
 
-.trust-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--primary-container);
-  color: var(--on-primary-container);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.trust-pill svg {
-  width: 14px;
-  height: 14px;
+.trust-sub {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .upi-chip {
+  margin-top: 4px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: var(--surface-low);
-  border: 1px solid var(--outline);
-  color: var(--ink);
-  font-size: 12.5px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .upi-chip:hover {
-  background: #e6e9e8;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .upi-chip.copied {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #bbf7d0;
-}
-
-.upi-chip svg {
-  width: 14px;
-  height: 14px;
+  background: #fff;
   color: var(--primary);
 }
 
-/* Inline expandable appeal summary */
+.upi-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Expandable appeal box inside hero */
 .appeal-box {
   width: 100%;
-  background: var(--surface-low);
-  border: 1px solid var(--outline);
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 16px;
   padding: 10px 12px;
   text-align: left;
@@ -249,7 +223,7 @@ body {
   gap: 8px;
   background: none;
   border: none;
-  color: var(--ink);
+  color: #fff;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -264,7 +238,6 @@ body {
 .appeal-toggle svg {
   width: 16px;
   height: 16px;
-  color: var(--primary);
   transition: transform 0.15s ease;
 }
 
@@ -275,7 +248,7 @@ body {
 .appeal-body {
   padding-top: 10px;
   margin-top: 10px;
-  border-top: 1px solid var(--outline);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -284,47 +257,87 @@ body {
 .appeal-body p {
   font-size: 12.5px;
   line-height: 1.45;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .poster-inline-btn {
   font-family: inherit;
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
   background: none;
   border: none;
-  color: var(--primary);
+  color: var(--primary-container);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
-/* 2. Amount Card */
-.amount-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+/* Preset pills inside hero */
+.presets {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding-top: 4px;
 }
 
+.preset-btn {
+  font-family: inherit;
+  padding: 9px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.preset-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Lower Content */
+.content {
+  padding: 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 24px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Amount input card */
 .amount-box {
   width: 100%;
-  background: var(--surface-low);
+  background: var(--surface);
   border: 1px solid var(--outline);
-  border-radius: 18px;
-  padding: 14px 16px;
+  border-radius: 24px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   cursor: text;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .amount-box:focus-within {
-  background: var(--surface);
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(13, 110, 110, 0.12);
 }
@@ -376,44 +389,14 @@ body {
 }
 
 .amount-error {
+  margin-top: -8px;
+  text-align: center;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--error);
 }
 
-.presets {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.preset-btn {
-  font-family: inherit;
-  padding: 9px 4px;
-  border-radius: 999px;
-  border: 1px solid var(--outline);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.preset-btn:hover {
-  background: var(--surface-low);
-}
-
-.preset-btn.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(13, 110, 110, 0.2);
-}
-
-/* 3. Donor Info Card */
+/* Donor Info Card */
 .donor-card {
   display: flex;
   flex-direction: column;
@@ -525,7 +508,7 @@ body {
   white-space: nowrap;
 }
 
-/* 4. UPI Apps Carousel Card */
+/* Payment Methods Card */
 .apps-head {
   display: flex;
   align-items: center;
@@ -599,14 +582,10 @@ body {
   display: block;
 }
 
-/* 5. Secondary Actions */
-.secondary-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.secondary-grid {
+.method-divider {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--outline);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
@@ -618,15 +597,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 12px 12px;
-  border-radius: 14px;
+  padding: 10px 10px;
+  border-radius: 999px;
   background: var(--surface-low);
   border: 1px solid var(--outline);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .btn-secondary:hover {
@@ -634,8 +612,8 @@ body {
 }
 
 .btn-secondary svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   color: var(--primary);
 }
 
@@ -647,7 +625,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--outline);
   color: var(--whatsapp);
@@ -666,7 +644,7 @@ body {
   height: 16px;
 }
 
-/* Sticky Bottom CTA */
+/* Sticky Bottom Pill CTA */
 .bottom-bar {
   position: fixed;
   bottom: 0;
@@ -693,7 +671,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 13px 20px;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--primary);
   color: #fff;
   text-decoration: none;
@@ -905,7 +883,7 @@ body {
 .btn-no {
   font-family: inherit;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;

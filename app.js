@@ -21,7 +21,7 @@ const I18N = {
     enterAmountLabel: "Enter amount",
     amountError: "Please enter an amount",
     nameLabel: "Your name",
-    namePlaceholder: "Enter your name",
+    namePlaceholder: "Full name",
     anonLabel: "Donate anonymously",
     noNameEntered: "No name entered",
     enterNameBtn: "Enter name",
@@ -48,7 +48,7 @@ const I18N = {
     enterAmountLabel: "തുക നൽകുക",
     amountError: "ദയവായി തുക നൽകുക",
     nameLabel: "നിങ്ങളുടെ പേര്",
-    namePlaceholder: "പേര് നൽകുക",
+    namePlaceholder: "മുഴുവൻ പേര്",
     anonLabel: "പേര് വെളിപ്പെടുത്താതെ സഹായിക്കുക",
     noNameEntered: "പേര് നൽകിയിട്ടില്ല",
     enterNameBtn: "പേര് നൽകുക",
@@ -84,9 +84,9 @@ const params = new URLSearchParams(window.location.search);
     langMlBtn: document.getElementById("langMlBtn"),
     copyBtn: document.getElementById("copyBtn"),
     upiIdText: document.getElementById("upiIdText"),
+    topAppealBtn: document.getElementById("topAppealBtn"),
     appealToggleBtn: document.getElementById("appealToggleBtn"),
     appealDetailsPanel: document.getElementById("appealDetailsPanel"),
-    topAppealBtn: document.getElementById("topAppealBtn"),
     inlinePosterBtn: document.getElementById("inlinePosterBtn"),
     amountInput: document.getElementById("amountInput"),
     amountError: document.getElementById("amountError"),
@@ -343,16 +343,19 @@ function init() {
                 setTimeout(() => el.copyBtn.classList.remove("copied"), 1800);
               });
 
-                el.appealToggleBtn.addEventListener("click", () => {
-                  const expanded = el.appealToggleBtn.getAttribute("aria-expanded") === "true";
-                  el.appealToggleBtn.setAttribute("aria-expanded", String(!expanded));
-                  el.appealDetailsPanel.hidden = expanded;
-                });
-
                   el.openQrSheetBtn.addEventListener("click", () => openSheet(el.qrSheet));
                   el.openBankSheetBtn.addEventListener("click", () => openSheet(el.bankSheet));
                   el.topAppealBtn.addEventListener("click", () => openSheet(el.posterSheet));
-                  el.inlinePosterBtn.addEventListener("click", () => openSheet(el.posterSheet));
+                  if (el.appealToggleBtn) {
+                    el.appealToggleBtn.addEventListener("click", () => {
+                      const expanded = el.appealToggleBtn.getAttribute("aria-expanded") === "true";
+                      el.appealToggleBtn.setAttribute("aria-expanded", String(!expanded));
+                      el.appealDetailsPanel.hidden = expanded;
+                    });
+                  }
+                  if (el.inlinePosterBtn) {
+                    el.inlinePosterBtn.addEventListener("click", () => openSheet(el.posterSheet));
+                  }
 
                   document.querySelectorAll(".close-sheet-btn").forEach((btn) => {
                     btn.addEventListener("click", closeSheets);
