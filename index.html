@@ -293,7 +293,7 @@
         <ul id="recentList" class="recent-list" hidden></ul>
       </article>
 
-      <p class="version-tag">v1.2</p>
+      <p class="version-tag">v1.3</p>
     </main>
 
     <!-- Sticky Bottom Pill CTA -->
@@ -365,6 +365,35 @@
           <button type="button" class="close-sheet-btn" aria-label="Close">✕</button>
         </div>
         <div id="chooseAppGrid" class="sheet-apps-grid"></div>
+      </div>
+
+      <div id="fallbackSheet" class="bottom-sheet" hidden>
+        <div class="sheet-head">
+          <h3 data-i18n="fallbackTitle">Copy UPI ID &amp; Pay</h3>
+          <button type="button" class="close-sheet-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="sheet-box" style="text-align: center;">
+          <p style="font-size: 13px; color: var(--muted); line-height: 1.45;" data-i18n="fallbackSub">
+            Some UPI apps block direct web links. Copy the UPI ID below and paste it inside GPay, PhonePe, Paytm, or
+            BHIM:
+          </p>
+          <button type="button" id="fallbackCopyBtn" class="upi-chip"
+            style="background: #fff; color: var(--primary); border-color: var(--primary); margin: 4px auto; font-size: 14px; font-weight: 700; padding: 9px 16px;">
+            <span>9947138555@cnrb</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;">
+            <button type="button" id="fallbackBankBtn" class="btn-secondary" data-i18n="bankIfsc">Bank &amp;
+              IFSC</button>
+            <button type="button" id="fallbackQrBtn" class="btn-secondary" data-i18n="showQr">Show QR Code</button>
+          </div>
+          <button type="button" id="fallbackPaidBtn" class="btn-yes" style="width: 100%; margin-top: 4px;"
+            data-i18n="btnYes">Yes, Paid</button>
+        </div>
       </div>
     </div>
 

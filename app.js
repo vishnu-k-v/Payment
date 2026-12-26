@@ -36,6 +36,8 @@ const I18N = {
     bankSheetTitle: "Bank Transfer Details",
     posterSheetTitle: "Appeal Poster",
     chooseAppTitle: "Choose UPI App",
+    fallbackTitle: "Copy UPI ID & Pay",
+    fallbackSub: "Some UPI apps block direct web links. Copy the UPI ID below and paste it inside GPay, PhonePe, Paytm, or BHIM:",
     proceedToPay: "Proceed to Pay",
     donatePrefix: "Donate ",
     openingApp: "Opening app...",
@@ -70,6 +72,8 @@ const I18N = {
     bankSheetTitle: "ബാങ്ക് അക്കൗണ്ട് വിവരങ്ങൾ",
     posterSheetTitle: "അഭ്യർത്ഥന പോസ്റ്റർ",
     chooseAppTitle: "UPI ആപ്പ് തിരഞ്ഞെടുക്കുക",
+    fallbackTitle: "UPI ID പകർത്തി നൽകുക",
+    fallbackSub: "ചില ആപ്പുകൾ നേരിട്ടുള്ള ലിങ്കുകൾ തടയാറുണ്ട്. താഴെയുള്ള UPI ID പകർത്തി GPay, PhonePe, Paytm അല്ലെങ്കിൽ BHIM-ൽ പേസ്റ്റ് ചെയ്ത് നൽകുക:",
     proceedToPay: "പേയ്‌മെന്റ് തുടരുക",
     donatePrefix: "സംഭാവന ചെയ്യുക ",
     openingApp: "ആപ്പ് തുറക്കുന്നു...",
@@ -121,6 +125,11 @@ const el = {
   posterSheet: document.getElementById("posterSheet"),
   chooseAppSheet: document.getElementById("chooseAppSheet"),
   chooseAppGrid: document.getElementById("chooseAppGrid"),
+  fallbackSheet: document.getElementById("fallbackSheet"),
+  fallbackCopyBtn: document.getElementById("fallbackCopyBtn"),
+  fallbackBankBtn: document.getElementById("fallbackBankBtn"),
+  fallbackQrBtn: document.getElementById("fallbackQrBtn"),
+  fallbackPaidBtn: document.getElementById("fallbackPaidBtn"),
   qrImage: document.getElementById("qrImage"),
   bankCopyBtns: document.querySelectorAll(".bank-copy"),
   sharePageBtn: document.getElementById("sharePageBtn"),
@@ -235,6 +244,7 @@ function syncPresetActiveState() {
       el.bankSheet.hidden = true;
       el.posterSheet.hidden = true;
       if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
+      if (el.fallbackSheet) el.fallbackSheet.hidden = true;
       el.sheetBackdrop.hidden = false;
       sheetEl.hidden = false;
       if (sheetEl === el.qrSheet) updateQrImage();
@@ -246,6 +256,7 @@ function syncPresetActiveState() {
       el.bankSheet.hidden = true;
       el.posterSheet.hidden = true;
       if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
+      if (el.fallbackSheet) el.fallbackSheet.hidden = true;
     }
 
     function openChooseAppSheet() {
@@ -518,9 +529,41 @@ function syncPresetActiveState() {
         }, 150);
       });
 
+      if (el.fallbackCopyBtn) {
+        el.fallbackCopyBtn.addEventListener("click", () => {
+          copyText(getPayeeId(), `UPI ID copied: ${getPayeeId()}`);
+        });
+      }
+      if (el.fallbackBankBtn) {
+        el.fallbackBankBtn.addEventListener("click", () => openSheet(el.bankSheet));
+      }
+      if (el.fallbackQrBtn) {
+        el.fallbackQrBtn.addEventListener("click", () => openSheet(el.qrSheet));
+      }
+      if (el.fallbackPaidBtn) {
+        el.fallbackPaidBtn.addEventListener("click", () => {
+          closeSheets();
+          logPayment("Paid (User Confirmed)");
+          const qs = new URLSearchParams({
+            am: el.amountInput.value || "",
+            name: getEffectiveName() || "Anonymous",
+            app: selectedApp || "UPI",
+            id: lastAttemptId || Math.random().toString(36).slice(2, 8).toUpperCase(),
+            lang: currentLang
+          });
+          setTimeout(() => {
+            window.location.href = `success.html?${qs.toString()}`;
+          }, 150);
+        });
+      }
+
       el.btnNo.addEventListener("click", () => {
         logPayment("Not Completed");
         el.confirmBackdrop.classList.remove("open");
+        if (el.fallbackSheet) {
+          copyText(getPayeeId(), `UPI ID copied: ${getPayeeId()}`);
+          openSheet(el.fallbackSheet);
+        }
       });
 
       updateUI();
