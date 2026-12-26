@@ -127,6 +127,8 @@ const el = {
   chooseAppGrid: document.getElementById("chooseAppGrid"),
   fallbackSheet: document.getElementById("fallbackSheet"),
   fallbackCopyBtn: document.getElementById("fallbackCopyBtn"),
+  fallbackOpenAppBtn: document.getElementById("fallbackOpenAppBtn"),
+  copyOpenHint: document.getElementById("copyOpenHint"),
   fallbackBankBtn: document.getElementById("fallbackBankBtn"),
   fallbackQrBtn: document.getElementById("fallbackQrBtn"),
   fallbackPaidBtn: document.getElementById("fallbackPaidBtn"),
@@ -178,104 +180,136 @@ function syncPresetActiveState() {
   });
 }
 
-  function buildQueryString(includeAmount = false) {
-    const parts = [
-      `pa=${encodeURIComponent(getPayeeId())}`,
-      `pn=${encodeURIComponent(getPayeeName())}`
-    ];
-      if (includeAmount && hasValidAmount()) {
-        parts.push(`am=${encodeURIComponent(Number(el.amountInput.value).toFixed(2))}`);
-      }
-      parts.push(`cu=${encodeURIComponent(CONFIG.cu)}`);
-      return parts.join("&");
-    }
+function buildQueryString(includeAmount = false) {
+  const parts = [
+    `pa=${encodeURIComponent(getPayeeId())}`,
+    `pn=${encodeURIComponent(getPayeeName())}`
+  ];
+  if (includeAmount && hasValidAmount()) {
+    parts.push(`am=${encodeURIComponent(Number(el.amountInput.value).toFixed(2))}`);
+  }
+  parts.push(`cu=${encodeURIComponent(CONFIG.cu)}`);
+  return parts.join("&");
+}
 
-    function updateQrImage() {
-      if (el.qrSheet.hidden) return;
-      const genericUpiUrl = `upi://pay?${buildQueryString(true)}`;
-      el.qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(genericUpiUrl)}`;
-    }
+function updateQrImage() {
+  if (el.qrSheet.hidden) return;
+  const genericUpiUrl = `upi://pay?${buildQueryString(true)}`;
+  el.qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(genericUpiUrl)}`;
+}
 
-    function updateUI() {
-      fitAmountWidth();
-      syncPresetActiveState();
+function updateUI() {
+  fitAmountWidth();
+  syncPresetActiveState();
 
-      const valid = hasValidAmount();
-      el.genericUpiBtn.classList.toggle("is-disabled", !valid);
-      el.appButtons.forEach((btn) => btn.classList.toggle("is-disabled", !valid));
-      if (valid) el.amountError.classList.add("hidden");
+  const valid = hasValidAmount();
+  el.genericUpiBtn.classList.toggle("is-disabled", !valid);
+  el.appButtons.forEach((btn) => btn.classList.toggle("is-disabled", !valid));
+  if (valid) el.amountError.classList.add("hidden");
 
-      const formatted = formatINR(el.amountInput.value);
-      const dict = I18N[currentLang];
-      el.primaryPayLabel.textContent = formatted ? `${dict.donatePrefix}${formatted}` : dict.proceedToPay;
+  const formatted = formatINR(el.amountInput.value);
+  const dict = I18N[currentLang];
+  el.primaryPayLabel.textContent = formatted ? `${dict.donatePrefix}${formatted}` : dict.proceedToPay;
 
-      const queryString = buildQueryString();
-      el.genericUpiBtn.href = `upi://pay?${queryString}`;
-      el.appButtons.forEach((btn) => {
-        btn.href = `${btn.dataset.scheme}?${queryString}`;
+  const queryString = buildQueryString();
+  el.genericUpiBtn.href = `upi://pay?${queryString}`;
+  el.appButtons.forEach((btn) => {
+    btn.href = `${btn.dataset.scheme}?${queryString}`;
+  });
+
+  updateQrImage();
+}
+
+function showToast(msg) {
+  el.toast.textContent = msg;
+  el.toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2000);
+}
+
+async function copyText(text, msg) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.createElement("input");
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    document.body.removeChild(input);
+  }
+  showToast(msg);
+}
+
+function openSheet(sheetEl) {
+  el.qrSheet.hidden = true;
+  el.bankSheet.hidden = true;
+  el.posterSheet.hidden = true;
+  if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
+  if (el.fallbackSheet) el.fallbackSheet.hidden = true;
+  el.sheetBackdrop.hidden = false;
+  sheetEl.hidden = false;
+  if (sheetEl === el.qrSheet) updateQrImage();
+}
+
+function closeSheets() {
+  el.sheetBackdrop.hidden = true;
+  el.qrSheet.hidden = true;
+  el.bankSheet.hidden = true;
+  el.posterSheet.hidden = true;
+  if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
+  if (el.fallbackSheet) el.fallbackSheet.hidden = true;
+}
+
+const APP_HOME_SCHEMES = {
+  "GPay": "tez://",
+  "PhonePe": "phonepe://",
+  "Paytm": "paytmmp://",
+  "BHIM": "bhim://",
+  "super.money": "super://",
+  "CRED": "credpay://",
+  "Amazon Pay": "amazonpay://",
+  "MobiKwik": "mobikwik://"
+};
+
+function openCopyAndLaunchSheet(appName) {
+  selectedApp = appName || "UPI";
+  copyText(getPayeeId(), `UPI ID copied: ${getPayeeId()}`);
+
+  const amt = formatINR(el.amountInput.value);
+  if (el.copyOpenHint) {
+    el.copyOpenHint.textContent = currentLang === "ml"
+      ? `UPI ID പകർത്തി! ${selectedApp} തുറന്ന് സെർച്ച് ബോക്സിൽ പേസ്റ്റ് ചെയ്ത് ${amt || "തുക"} നൽകുക.`
+      : `UPI ID copied! Open ${selectedApp}, paste it in the search box, and pay ${amt || "your amount"}.`;
+  }
+  if (el.fallbackOpenAppBtn) {
+    const scheme = APP_HOME_SCHEMES[selectedApp] || "";
+    el.fallbackOpenAppBtn.href = scheme || "#";
+    el.fallbackOpenAppBtn.textContent = currentLang === "ml"
+      ? `${selectedApp} തുറക്കുക`
+      : `Open ${selectedApp}`;
+    el.fallbackOpenAppBtn.hidden = !scheme;
+  }
+
+  openSheet(el.fallbackSheet);
+}
+
+function openChooseAppSheet() {
+  if (!el.chooseAppGrid || !el.chooseAppSheet) return;
+  el.chooseAppGrid.innerHTML = "";
+  el.appButtons.forEach((srcBtn) => {
+    const clone = srcBtn.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.classList.remove("is-disabled", "is-opening");
+      clone.href = "#";
+      clone.addEventListener("click", (e) => {
+        e.preventDefault();
+        openCopyAndLaunchSheet(srcBtn.dataset.app);
       });
-
-      updateQrImage();
-    }
-
-    function showToast(msg) {
-      el.toast.textContent = msg;
-      el.toast.hidden = false;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2000);
-    }
-
-    async function copyText(text, msg) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const input = document.createElement("input");
-        input.value = text;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        document.body.removeChild(input);
-      }
-      showToast(msg);
-    }
-
-    function openSheet(sheetEl) {
-      el.qrSheet.hidden = true;
-      el.bankSheet.hidden = true;
-      el.posterSheet.hidden = true;
-      if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
-      if (el.fallbackSheet) el.fallbackSheet.hidden = true;
-      el.sheetBackdrop.hidden = false;
-      sheetEl.hidden = false;
-      if (sheetEl === el.qrSheet) updateQrImage();
-    }
-
-    function closeSheets() {
-      el.sheetBackdrop.hidden = true;
-      el.qrSheet.hidden = true;
-      el.bankSheet.hidden = true;
-      el.posterSheet.hidden = true;
-      if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
-      if (el.fallbackSheet) el.fallbackSheet.hidden = true;
-    }
-
-    function openChooseAppSheet() {
-      if (!el.chooseAppGrid || !el.chooseAppSheet) return;
-      el.chooseAppGrid.innerHTML = "";
-      const queryString = buildQueryString();
-      el.appButtons.forEach((srcBtn) => {
-        const clone = srcBtn.cloneNode(true);
-        clone.removeAttribute("id");
-        clone.classList.remove("is-disabled", "is-opening");
-        clone.href = `${srcBtn.dataset.scheme}?${queryString}`;
-        clone.addEventListener("click", () => {
-          closeSheets();
-          markPaymentStarted(srcBtn.dataset.app);
-        });
-        el.chooseAppGrid.appendChild(clone);
-      });
-      openSheet(el.chooseAppSheet);
-    }
+      el.chooseAppGrid.appendChild(clone);
+    });
+    openSheet(el.chooseAppSheet);
+  }
 
     function isIOS() {
       return /iphone|ipad|ipod/i.test(navigator.userAgent || "");
@@ -501,13 +535,14 @@ function syncPresetActiveState() {
             el.payerName.scrollIntoView({ behavior: "smooth", block: "center" });
             return;
           }
-          if (node === el.genericUpiBtn && isIOS()) {
+            if (node === el.genericUpiBtn) {
+              e.preventDefault();
+              openChooseAppSheet();
+              return;
+            }
             e.preventDefault();
-            openChooseAppSheet();
-            return;
-          }
-          markPaymentStarted(name);
-        });
+            openCopyAndLaunchSheet(name);
+          });
       });
 
       document.addEventListener("visibilitychange", () => {
@@ -529,6 +564,12 @@ function syncPresetActiveState() {
         }, 150);
       });
 
+      if (el.fallbackOpenAppBtn) {
+        el.fallbackOpenAppBtn.addEventListener("click", () => {
+          markPaymentStarted(selectedApp || "UPI");
+          closeSheets();
+        });
+      }
       if (el.fallbackCopyBtn) {
         el.fallbackCopyBtn.addEventListener("click", () => {
           copyText(getPayeeId(), `UPI ID copied: ${getPayeeId()}`);
