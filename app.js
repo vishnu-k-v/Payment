@@ -242,10 +242,14 @@ function closeSheets() {
   el.posterSheet.hidden = true;
 }
 
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+}
+
 function getDeviceInfo() {
   const ua = navigator.userAgent || "";
   if (/android/i.test(ua)) return "Android";
-  if (/iphone|ipad|ipod/i.test(ua)) return "iPhone / iOS";
+  if (isIOS()) return "iPhone / iOS";
   return "Desktop";
 }
 
@@ -450,6 +454,19 @@ function init() {
         el.nameNudge.classList.remove("hidden");
         el.payerName.classList.add("highlight");
         el.payerName.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (node === el.genericUpiBtn && isIOS()) {
+        e.preventDefault();
+        const appsRow = document.querySelector(".apps-row");
+        if (appsRow) {
+          appsRow.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        showToast(
+          currentLang === "ml"
+            ? "താഴെയുള്ള നിങ്ങളുടെ UPI ആപ്പ് തിരഞ്ഞെടുക്കുക"
+            : "Please choose your UPI app above (GPay, PhonePe, Paytm…)"
+        );
         return;
       }
       markPaymentStarted(name);
