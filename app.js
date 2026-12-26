@@ -62,10 +62,7 @@ const elements = {
   nudgeContinueAnon: document.getElementById("nudgeContinueAnon"),
   amountInput: document.getElementById("amountInput"),
   genericUpiBtn: document.getElementById("genericUpiBtn"),
-  gpayBtn: document.getElementById("gpayBtn"),
-  phonepeBtn: document.getElementById("phonepeBtn"),
-  paytmBtn: document.getElementById("paytmBtn"),
-  bhimBtn: document.getElementById("bhimBtn"),
+  appButtons: document.querySelectorAll(".app-btn[data-scheme]"),
   presetButtons: document.querySelectorAll(".preset-btn"),
   copyBtn: document.getElementById("copyBtn"),
   upiIdText: document.getElementById("upiIdText"),
@@ -159,10 +156,9 @@ function updateUI() {
   const genericUpiUrl = `upi://pay?${queryString}`;
 
   elements.genericUpiBtn.href = genericUpiUrl;
-  elements.gpayBtn.href = `tez://upi/pay?${queryString}`;
-  elements.phonepeBtn.href = `phonepe://pay?${queryString}`;
-  elements.paytmBtn.href = `paytmmp://pay?${queryString}`;
-  elements.bhimBtn.href = `bhim://upi/pay?${queryString}`;
+  elements.appButtons.forEach((btn) => {
+    btn.href = `${btn.dataset.scheme}?${queryString}`;
+  });
 
   elements.qrImage.src =
     `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(genericUpiUrl)}`;
@@ -231,13 +227,8 @@ function resetOpeningState() {
     clearTimeout(openingResetTimer);
     openingResetTimer = null;
   }
-  [
-    elements.genericUpiBtn,
-    elements.gpayBtn,
-    elements.phonepeBtn,
-    elements.paytmBtn,
-    elements.bhimBtn
-  ].forEach((el) => el.classList.remove("is-opening"));
+  elements.genericUpiBtn.classList.remove("is-opening");
+  elements.appButtons.forEach((el) => el.classList.remove("is-opening"));
 
   const formatted = formatINR(elements.amountInput.value);
   elements.genericUpiBtn.textContent = formatted ? `Pay ${formatted}` : "Pay with UPI";
@@ -251,13 +242,8 @@ function markPaymentStarted(appName) {
 
   isOpeningApp = true;
   elements.genericUpiBtn.textContent = I18N[currentLang].openingApp;
-  [
-    elements.genericUpiBtn,
-    elements.gpayBtn,
-    elements.phonepeBtn,
-    elements.paytmBtn,
-    elements.bhimBtn
-  ].forEach((el) => el.classList.add("is-opening"));
+  elements.genericUpiBtn.classList.add("is-opening");
+  elements.appButtons.forEach((el) => el.classList.add("is-opening"));
 
   if (openingResetTimer) clearTimeout(openingResetTimer);
   openingResetTimer = setTimeout(resetOpeningState, 2500);
@@ -412,10 +398,7 @@ function init() {
 
   const payTriggers = [
     { el: elements.genericUpiBtn, name: "UPI Chooser" },
-    { el: elements.gpayBtn, name: "GPay" },
-    { el: elements.phonepeBtn, name: "PhonePe" },
-    { el: elements.paytmBtn, name: "Paytm" },
-    { el: elements.bhimBtn, name: "BHIM" }
+    ...Array.from(elements.appButtons).map((el) => ({ el, name: el.dataset.app }))
   ];
 
   payTriggers.forEach(({ el, name }) => {
