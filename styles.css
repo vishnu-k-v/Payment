@@ -822,6 +822,17 @@ body {
   border: 1px solid var(--outline);
 }
 
+.sheet-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.sheet-apps-grid .app-btn {
+  flex: none;
+  width: 100%;
+}
+
 /* Return-from-app Confirmation Sheet (matches split-hero theme) */
 .modal-backdrop {
   position: fixed;

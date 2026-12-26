@@ -35,6 +35,7 @@ const I18N = {
     scanHint: "Scan with GPay, PhonePe, Paytm, or any UPI app",
     bankSheetTitle: "Bank Transfer Details",
     posterSheetTitle: "Appeal Poster",
+    chooseAppTitle: "Choose UPI App",
     proceedToPay: "Proceed to Pay",
     donatePrefix: "Donate ",
     openingApp: "Opening app...",
@@ -68,6 +69,7 @@ const I18N = {
     scanHint: "ഏതെങ്കിലും UPI ആപ്പ് ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക",
     bankSheetTitle: "ബാങ്ക് അക്കൗണ്ട് വിവരങ്ങൾ",
     posterSheetTitle: "അഭ്യർത്ഥന പോസ്റ്റർ",
+    chooseAppTitle: "UPI ആപ്പ് തിരഞ്ഞെടുക്കുക",
     proceedToPay: "പേയ്‌മെന്റ് തുടരുക",
     donatePrefix: "സംഭാവന ചെയ്യുക ",
     openingApp: "ആപ്പ് തുറക്കുന്നു...",
@@ -117,6 +119,8 @@ const el = {
   qrSheet: document.getElementById("qrSheet"),
   bankSheet: document.getElementById("bankSheet"),
   posterSheet: document.getElementById("posterSheet"),
+  chooseAppSheet: document.getElementById("chooseAppSheet"),
+  chooseAppGrid: document.getElementById("chooseAppGrid"),
   qrImage: document.getElementById("qrImage"),
   bankCopyBtns: document.querySelectorAll(".bank-copy"),
   sharePageBtn: document.getElementById("sharePageBtn"),
@@ -230,6 +234,7 @@ function openSheet(sheetEl) {
   el.qrSheet.hidden = true;
   el.bankSheet.hidden = true;
   el.posterSheet.hidden = true;
+  if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
   el.sheetBackdrop.hidden = false;
   sheetEl.hidden = false;
   if (sheetEl === el.qrSheet) updateQrImage();
@@ -240,6 +245,25 @@ function closeSheets() {
   el.qrSheet.hidden = true;
   el.bankSheet.hidden = true;
   el.posterSheet.hidden = true;
+  if (el.chooseAppSheet) el.chooseAppSheet.hidden = true;
+}
+
+function openChooseAppSheet() {
+  if (!el.chooseAppGrid || !el.chooseAppSheet) return;
+  el.chooseAppGrid.innerHTML = "";
+  const queryString = buildQueryString();
+  el.appButtons.forEach((srcBtn) => {
+    const clone = srcBtn.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.classList.remove("is-disabled", "is-opening");
+    clone.href = `${srcBtn.dataset.scheme}?${queryString}`;
+    clone.addEventListener("click", () => {
+      closeSheets();
+      markPaymentStarted(srcBtn.dataset.app);
+    });
+    el.chooseAppGrid.appendChild(clone);
+  });
+  openSheet(el.chooseAppSheet);
 }
 
 function isIOS() {
@@ -295,6 +319,8 @@ function markPaymentStarted(appName) {
   paymentStartedAt = Date.now();
   lastAttemptId = Math.random().toString(36).slice(2, 8).toUpperCase();
   lastTimeInAppSec = 0;
+
+  logPayment("Started");
 
   isOpeningApp = true;
   el.primaryPayLabel.textContent = I18N[currentLang].openingApp;
@@ -458,15 +484,7 @@ function init() {
       }
       if (node === el.genericUpiBtn && isIOS()) {
         e.preventDefault();
-        const appsRow = document.querySelector(".apps-row");
-        if (appsRow) {
-          appsRow.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        showToast(
-          currentLang === "ml"
-            ? "താഴെയുള്ള നിങ്ങളുടെ UPI ആപ്പ് തിരഞ്ഞെടുക്കുക"
-            : "Please choose your UPI app above (GPay, PhonePe, Paytm…)"
-        );
+        openChooseAppSheet();
         return;
       }
       markPaymentStarted(name);
