@@ -6,8 +6,51 @@ const CONFIG = {
   cu: "INR",
   returnDelayMs: 1500,
   // Paste your Google Apps Script Web App URL here to save payments to Google Sheets
-  logEndpoint: "https://script.google.com/macros/s/AKfycbyDb0O_oJU96Voz3C1oWASXTNSfziIaDPNo9TGK97Y1_F5NbSf-stifyVc_dV9LO2ag/exec"
+  logEndpoint: "https://script.google.com/macros/s/AKfycbyDb0O_oJU96Voz3C1oWASXTNSfziIaDPNo9TGK97Y1_F5NbSf-stifyVc_dV9LO2ag/exec",
+  shareUrl: "https://support-vinod.vercel.app/",
+  storageKey: "vinod_donor_name"
 };
+
+const I18N = {
+  en: {
+    langBtn: "മലയാളം",
+    viewPoster: "View appeal poster",
+    nameLabel: "Your name",
+    namePlaceholder: "Enter your name",
+    anonLabel: "Donate anonymously",
+    noNameEntered: "No name entered",
+    enterNameBtn: "Enter name",
+    continueAnonBtn: "Continue anonymously",
+    appsLabel: "Or open directly on iPhone / Android",
+    qrOpen: "Paying from another device? Show QR code",
+    qrClose: "Hide QR code",
+    scanHint: "Scan with any UPI app",
+    bankToggleOpen: "Prefer bank transfer? View Account & IFSC",
+    bankToggleClose: "Hide bank details",
+    shareBtn: "Share on WhatsApp",
+    openingApp: "Opening app..."
+  },
+  ml: {
+    langBtn: "EN",
+    viewPoster: "അഭ്യർത്ഥന പോസ്റ്റർ കാണുക",
+    nameLabel: "നിങ്ങളുടെ പേര്",
+    namePlaceholder: "പേര് നൽകുക",
+    anonLabel: "പേര് വെളിപ്പെടുത്താതെ നൽകുക",
+    noNameEntered: "പേര് നൽകിയിട്ടില്ല",
+    enterNameBtn: "പേര് നൽകുക",
+    continueAnonBtn: "പേര് കൂടാതെ തുടരുക",
+    appsLabel: "അല്ലെങ്കിൽ ആപ്പ് തിരഞ്ഞെടുക്കുക",
+    qrOpen: "മറ്റൊരു ഫോണിൽ നിന്നോ? QR കോഡ് കാണുക",
+    qrClose: "QR കോഡ് മറയ്ക്കുക",
+    scanHint: "ഏതെങ്കിലും UPI ആപ്പ് ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക",
+    bankToggleOpen: "ബാങ്ക് അക്കൗണ്ട് & IFSC കാണുക",
+    bankToggleClose: "ബാങ്ക് വിവരങ്ങൾ മറയ്ക്കുക",
+    shareBtn: "WhatsApp-ൽ ഷെയർ ചെയ്യുക",
+    openingApp: "ആപ്പ് തുറക്കുന്നു..."
+  }
+};
+
+let currentLang = "en";
 
 const params = new URLSearchParams(window.location.search);
 
@@ -39,7 +82,13 @@ const elements = {
   btnSaveLateName: document.getElementById("btnSaveLateName"),
   btnYes: document.getElementById("btnYes"),
   btnNo: document.getElementById("btnNo"),
-  btnDone: document.getElementById("btnDone")
+  btnDone: document.getElementById("btnDone"),
+  langToggle: document.getElementById("langToggle"),
+  bankToggle: document.getElementById("bankToggle"),
+  bankPanel: document.getElementById("bankPanel"),
+  bankCopyBtns: document.querySelectorAll(".bank-copy"),
+  sharePageBtn: document.getElementById("sharePageBtn"),
+  shareThanksBtn: document.getElementById("shareThanksBtn")
 };
 
 let paymentStartedAt = 0;
@@ -48,6 +97,8 @@ let amountType = "Custom";
 let lastAttemptId = "";
 let lastTimeInAppSec = 0;
 let pendingPayHref = "";
+let isOpeningApp = false;
+let openingResetTimer = null;
 
 function getPayeeId() {
   return params.get("pa") || CONFIG.pa;
@@ -174,11 +225,42 @@ function logPayment(status) {
   });
 }
 
+function resetOpeningState() {
+  isOpeningApp = false;
+  if (openingResetTimer) {
+    clearTimeout(openingResetTimer);
+    openingResetTimer = null;
+  }
+  [
+    elements.genericUpiBtn,
+    elements.gpayBtn,
+    elements.phonepeBtn,
+    elements.paytmBtn,
+    elements.bhimBtn
+  ].forEach((el) => el.classList.remove("is-opening"));
+
+  const formatted = formatINR(elements.amountInput.value);
+  elements.genericUpiBtn.textContent = formatted ? `Pay ${formatted}` : "Pay with UPI";
+}
+
 function markPaymentStarted(appName) {
   selectedApp = appName;
   paymentStartedAt = Date.now();
   lastAttemptId = Math.random().toString(36).slice(2, 8).toUpperCase();
   lastTimeInAppSec = 0;
+
+  isOpeningApp = true;
+  elements.genericUpiBtn.textContent = I18N[currentLang].openingApp;
+  [
+    elements.genericUpiBtn,
+    elements.gpayBtn,
+    elements.phonepeBtn,
+    elements.paytmBtn,
+    elements.bhimBtn
+  ].forEach((el) => el.classList.add("is-opening"));
+
+  if (openingResetTimer) clearTimeout(openingResetTimer);
+  openingResetTimer = setTimeout(resetOpeningState, 2500);
 }
 
 function maybeShowConfirm() {
@@ -186,6 +268,7 @@ function maybeShowConfirm() {
   const elapsedMs = Date.now() - paymentStartedAt;
   if (elapsedMs < CONFIG.returnDelayMs) return;
 
+  resetOpeningState();
   lastTimeInAppSec = Math.round(elapsedMs / 1000);
 
   const amt = formatINR(elements.amountInput.value);
@@ -202,10 +285,75 @@ function maybeShowConfirm() {
   paymentStartedAt = 0;
 }
 
+function applyLanguage(lang) {
+  currentLang = lang;
+  const dict = I18N[lang];
+  elements.langToggle.textContent = dict.langBtn;
+  elements.payerName.placeholder = dict.namePlaceholder;
+  elements.lateNameInput.placeholder = dict.namePlaceholder;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  elements.qrToggle.textContent = elements.qrPanel.classList.contains("open")
+    ? dict.qrClose
+    : dict.qrOpen;
+  elements.bankToggle.textContent = elements.bankPanel.classList.contains("open")
+    ? dict.bankToggleClose
+    : dict.bankToggleOpen;
+}
+
 function init() {
-  if (params.get("name")) elements.payerName.value = params.get("name");
+  const savedName = localStorage.getItem(CONFIG.storageKey) || "";
+  if (params.get("name")) {
+    elements.payerName.value = params.get("name");
+  } else if (savedName) {
+    elements.payerName.value = savedName;
+  }
   elements.amountInput.value = params.get("am") || "";
   elements.upiIdText.textContent = getPayeeId();
+
+  const shareText = encodeURIComponent(
+    `Support Vinod K V Chikitsa Sahaya Committee. Tap to donate securely via any UPI app:\n${CONFIG.shareUrl}`
+  );
+  const waShareHref = `https://wa.me/?text=${shareText}`;
+  elements.sharePageBtn.href = waShareHref;
+  elements.shareThanksBtn.href = waShareHref;
+
+  elements.langToggle.addEventListener("click", () => {
+    applyLanguage(currentLang === "en" ? "ml" : "en");
+  });
+
+  elements.bankToggle.addEventListener("click", () => {
+    const isOpen = elements.bankPanel.classList.toggle("open");
+    elements.bankToggle.textContent = isOpen
+      ? I18N[currentLang].bankToggleClose
+      : I18N[currentLang].bankToggleOpen;
+  });
+
+  elements.bankCopyBtns.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        const input = document.createElement("input");
+        input.value = value;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = value;
+        btn.classList.remove("copied");
+      }, 1500);
+    });
+  });
 
   elements.presetButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -218,6 +366,12 @@ function init() {
   elements.payerName.addEventListener("input", () => {
     elements.nameNudge.classList.add("hidden");
     elements.payerName.classList.remove("highlight");
+    const val = elements.payerName.value.trim();
+    if (val) {
+      localStorage.setItem(CONFIG.storageKey, val);
+    } else {
+      localStorage.removeItem(CONFIG.storageKey);
+    }
     updateUI();
   });
 
@@ -266,6 +420,10 @@ function init() {
 
   payTriggers.forEach(({ el, name }) => {
     el.addEventListener("click", (e) => {
+      if (isOpeningApp) {
+        e.preventDefault();
+        return;
+      }
       if (!elements.anonCheck.checked && !elements.payerName.value.trim()) {
         e.preventDefault();
         selectedApp = name;

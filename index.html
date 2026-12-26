@@ -24,6 +24,11 @@
 
 <body>
   <main class="sheet">
+    <div class="top-bar">
+      <a class="poster-link" href="preview.jpg" target="_blank" rel="noopener" data-i18n="viewPoster">View appeal poster</a>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">മലയാളം</button>
+    </div>
+
     <div class="payee">
       <div class="avatar">VK</div>
       <h1 class="payee-name">Vinod K V Chikitsa Sahaya Committee</h1>
@@ -52,24 +57,24 @@
     </div>
 
     <div class="name-wrap">
-      <label class="name-label" for="payerName">Your name</label>
+      <label class="name-label" for="payerName" data-i18n="nameLabel">Your name</label>
       <input id="payerName" class="name-input" type="text" placeholder="Enter your name" autocomplete="name" aria-label="Your name" />
       <label class="anon-check">
         <input id="anonCheck" type="checkbox" />
-        <span>Donate anonymously</span>
+        <span data-i18n="anonLabel">Donate anonymously</span>
       </label>
       <div id="nameNudge" class="name-nudge hidden">
-        <span>No name entered</span>
+        <span data-i18n="noNameEntered">No name entered</span>
         <div class="nudge-actions">
-          <button id="nudgeEnterName" type="button">Enter name</button>
-          <a id="nudgeContinueAnon" href="#">Continue anonymously</a>
+          <button id="nudgeEnterName" type="button" data-i18n="enterNameBtn">Enter name</button>
+          <a id="nudgeContinueAnon" href="#" data-i18n="continueAnonBtn">Continue anonymously</a>
         </div>
       </div>
     </div>
 
     <a id="genericUpiBtn" class="pay-btn" href="#">Pay with UPI</a>
 
-    <p class="apps-label">Or open directly on iPhone / Android</p>
+    <p class="apps-label" data-i18n="appsLabel">Or open directly on iPhone / Android</p>
     <div class="apps-row">
       <a id="gpayBtn" class="app-btn" href="#">
         <span class="app-icon" aria-hidden="true">
@@ -127,9 +132,37 @@
       </button>
       <div id="qrPanel" class="qr-panel">
         <img id="qrImage" alt="UPI Payment QR Code" />
-        <p>Scan with any UPI app</p>
+        <p data-i18n="scanHint">Scan with any UPI app</p>
       </div>
     </div>
+
+    <div class="bank-toggle-wrap">
+      <button id="bankToggle" class="qr-toggle" type="button" data-i18n="bankToggleOpen">
+        Prefer bank transfer? View Account &amp; IFSC
+      </button>
+      <div id="bankPanel" class="bank-panel">
+        <div class="bank-row">
+          <span class="bank-k">Bank</span>
+          <span class="bank-v">Kerala Grameen Bank</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-k">Name</span>
+          <span class="bank-v">Vinod K V Chikitsa Sahaya Committee</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-k">Account</span>
+          <button type="button" class="bank-copy" data-copy="40669101061789">40669101061789</button>
+        </div>
+        <div class="bank-row">
+          <span class="bank-k">IFSC</span>
+          <button type="button" class="bank-copy" data-copy="KLGB0040669">KLGB0040669</button>
+        </div>
+      </div>
+    </div>
+
+    <a id="sharePageBtn" class="share-link" href="#" target="_blank" rel="noopener" data-i18n="shareBtn">
+      Share on WhatsApp
+    </a>
   </main>
 
   <p class="footnote">Payments go directly via your UPI app</p>
@@ -165,6 +198,7 @@
         <input id="lateNameInput" class="name-input" type="text" placeholder="Enter your name" autocomplete="name" aria-label="Enter your name" />
         <button id="btnSaveLateName" class="btn-yes btn-full" type="button">Save Name</button>
       </div>
+      <a id="shareThanksBtn" class="btn-share" href="#" target="_blank" rel="noopener" data-i18n="shareBtn">Share on WhatsApp</a>
       <button id="btnDone" class="btn-done" type="button">Done</button>
     </div>
   </div>
