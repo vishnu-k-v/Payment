@@ -38,6 +38,127 @@ body {
   padding-bottom: 96px;
 }
 
+/* Notice Banner & Direct Pay Info */
+.notice-banner {
+  background: #fef3c7;
+  border-bottom: 1px solid #fcd34d;
+  color: #78350f;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notice-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.notice-lang {
+  border-color: rgba(146, 64, 14, 0.35);
+}
+
+.notice-lang .lang-btn {
+  color: #92400e;
+}
+
+.notice-lang .lang-btn.active {
+  background: #92400e;
+  color: #fff;
+}
+
+.notice-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #78350f;
+}
+
+.direct-pay-wrap {
+  padding: 14px 16px 16px;
+}
+
+.direct-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.direct-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.direct-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.direct-copy-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--primary-container);
+  border: 1.5px solid var(--primary);
+  color: var(--on-primary-container);
+  font-size: 15px;
+}
+
+.direct-copy-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.direct-divider {
+  height: 1px;
+  background: var(--outline);
+}
+
+.direct-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.direct-qr img {
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  border: 1px solid var(--outline);
+  padding: 8px;
+  background: #fff;
+}
+
+.direct-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.direct-poster {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 /* Curved Teal Split-Hero Band */
 .hero-band {
   background: var(--primary);

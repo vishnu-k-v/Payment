@@ -12,6 +12,9 @@ const CONFIG = {
 
 const I18N = {
   en: {
+    noticeTitle: "Payment Notice",
+    noticeText: "Due to ongoing payment issues, please pay directly in any UPI app (GPay, PhonePe, Paytm, BHIM) by copying and pasting the UPI ID below, or use the QR code / bank transfer details.",
+    directUpiLabel: "UPI ID (tap to copy & paste in your app)",
     viewAppeal: "View Appeal",
     committeeTitle: "Vinod K V Chikitsa Sahaya Committee",
     trustPill: "Verified Committee • Direct to Bank A/C",
@@ -48,6 +51,9 @@ const I18N = {
     recentPrivacy: "Names hidden"
   },
   ml: {
+    noticeTitle: "പേയ്‌മെന്റ് അറിയിപ്പ്",
+    noticeText: "നിലവിലുള്ള പേയ്‌മെന്റ് തടസ്സങ്ങൾ കാരണം, താഴെയുള്ള UPI ID പകർത്തി ഏതെങ്കിലും UPI ആപ്പിൽ (GPay, PhonePe, Paytm, BHIM) നേരിട്ട് പേസ്റ്റ് ചെയ്ത് നൽകുക. അല്ലെങ്കിൽ QR കോഡോ ബാങ്ക് അക്കൗണ്ട് വിവരങ്ങളോ ഉപയോഗിക്കുക.",
+    directUpiLabel: "UPI ID (പകർത്താൻ ടാപ്പ് ചെയ്യുക)",
     viewAppeal: "അഭ്യർത്ഥന കാണുക",
     committeeTitle: "വിനോദ് കെ വി ചികിത്സാ സഹായ സമിതി",
     trustPill: "അംഗീകൃത സമിതി • നേരിട്ട് ബാങ്ക് അക്കൗണ്ടിലേക്ക്",
