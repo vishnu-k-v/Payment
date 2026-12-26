@@ -5,7 +5,7 @@ const CONFIG = {
   pn: "Vinod K V Chikitsa Sahaya Committee",
   cu: "INR",
   returnDelayMs: 1500,
-  logEndpoint: "https://script.google.com/macros/s/AKfycbyDb0O_oJU96Voz3C1oWASXTNSfziIaDPNo9TGK97Y1_F5NbSf-stifyVc_dV9LO2ag/exec",
+  logEndpoint: "https://script.google.com/macros/s/AKfycbzjqlD09ya8EPePrHTLkjSDNUbQ7TgBvNbfVI44HWWc9kTjbCgHjfm-G8qdq5Gd5hzo/exec",
   shareUrl: "https://support-vinod.vercel.app/",
   storageKey: "vinod_donor_name"
 };
