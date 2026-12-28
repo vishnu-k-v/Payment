@@ -35,7 +35,7 @@ body {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding-bottom: 96px;
+  padding-bottom: 24px;
 }
 
 /* Notice Banner & Direct Pay Info */
